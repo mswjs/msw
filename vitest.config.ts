@@ -5,7 +5,7 @@ import typescriptPackageJson from 'typescript/package.json' with { type: 'json' 
 import { defineConfig, defaultExclude } from 'vitest/config'
 import { msw } from './lib/vite/index.js'
 import { mswExports, fromRoot } from './test/support/alias.js'
-import { browserCommands } from './test/setup/browser-commands'
+import { browserCommands } from './test/setup/browser-commands.js'
 
 const exclude = [
   ...defaultExclude,

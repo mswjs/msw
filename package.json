@@ -139,7 +139,7 @@
   "dependencies": {
     "@inquirer/confirm": "^6.4.1",
     "@msw/url": "^0.1.3",
-    "@mswjs/interceptors": "^0.45.14",
+    "@mswjs/interceptors": "^0.45.15",
     "cookie": "^2.0.2",
     "headers-polyfill": "^5.0.1",
     "is-node-process": "^1.2.0",

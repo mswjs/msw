@@ -163,6 +163,18 @@ addEventListener('fetch', function (event) {
     return
   }
 
+  // Bypass same-origin module script requests (i.e. the modules of the page).
+  // Performing them from the worker resets their destination, making
+  // the browser send "Sec-Fetch-Dest: empty" instead of "script",
+  // which breaks the servers that rely on it (e.g. for module caching).
+  if (
+    event.request.destination === 'script' &&
+    event.request.mode === 'cors' &&
+    event.request.url.startsWith(self.location.origin + '/')
+  ) {
+    return
+  }
+
   // This request may be the one waking the worker up after the browser
   // has terminated it. Wait for the active clients to be restored
   // before deciding whether to handle the request.

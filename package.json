@@ -146,7 +146,7 @@
     "outvariant": "^1.4.3",
     "rettime": "^0.11.13",
     "tough-cookie": "^6.1.0",
-    "type-fest": "^6.0.3",
+    "type-fest": "^5.5.0",
     "until-async": "^3.0.3",
     "yargs": "^18.2.0"
   },

@@ -20,7 +20,7 @@ test('resolves outgoing events using initial handlers', async ({
   })
 
   const clientMessage = await page.evaluate(() => {
-    const socket = new WebSocket('wss://example.com')
+    const socket = new WebSocket('wss://localhost')
     return new Promise((resolve, reject) => {
       socket.onopen = () => socket.send('hello')
       socket.onmessage = (event) => resolve(event.data)
@@ -58,7 +58,7 @@ test('overrides an outgoing event listener', async ({ network, page }) => {
   })
 
   const clientMessage = await page.evaluate(() => {
-    const socket = new WebSocket('wss://example.com')
+    const socket = new WebSocket('wss://localhost')
     return new Promise((resolve, reject) => {
       socket.onopen = () => socket.send('hello')
       socket.onmessage = (event) => resolve(event.data)
@@ -101,7 +101,7 @@ test('combines initial and override listeners', async ({ network, page }) => {
 
   const clientMessages = await page.evaluate(() => {
     const messages: Array<string> = []
-    const socket = new WebSocket('wss://example.com')
+    const socket = new WebSocket('wss://localhost')
 
     return new Promise<Array<string>>((resolve, reject) => {
       socket.onopen = () => socket.send('hello')
@@ -149,7 +149,7 @@ test('combines initial and override listeners in the opposite order', async ({
 
   const clientMessages = await page.evaluate(() => {
     const messages: Array<string> = []
-    const socket = new WebSocket('wss://example.com')
+    const socket = new WebSocket('wss://localhost')
 
     return new Promise<Array<string>>((resolve, reject) => {
       socket.onopen = () => socket.send('hello')
@@ -195,7 +195,7 @@ test('does not affect unrelated events', async ({ network, page }) => {
 
   const clientMessages = await page.evaluate(() => {
     const messages: Array<string> = []
-    const socket = new WebSocket('wss://example.com')
+    const socket = new WebSocket('wss://localhost')
 
     return new Promise<Array<string>>((resolve, reject) => {
       socket.onopen = () => socket.send('hello')

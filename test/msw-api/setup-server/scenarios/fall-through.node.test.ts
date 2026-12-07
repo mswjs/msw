@@ -1,19 +1,20 @@
 // @vitest-environment node
+import { createTestHttpServer } from '@epic-web/test-server/http'
 import { HttpResponse, http } from 'msw'
 import { setupServer } from 'msw/node'
 
 const log = vi.fn()
 
 const server = setupServer(
-  http.get('https://test.mswjs.io/*', () => log('[get] first')),
-  http.get('https://test.mswjs.io/us*', () => log('[get] second')),
-  http.get('https://test.mswjs.io/user', () => {
+  http.get('https://localhost/*', () => log('[get] first')),
+  http.get('https://localhost/us*', () => log('[get] second')),
+  http.get('https://localhost/user', () => {
     return HttpResponse.json({ firstName: 'John' })
   }),
-  http.get('https://test.mswjs.io/user', () => log('[get] third')),
+  http.get('https://localhost/user', () => log('[get] third')),
 
-  http.post('https://test.mswjs.io/blog/*', () => log('[post] first')),
-  http.post('https://test.mswjs.io/blog/article', () => log('[post] second')),
+  http.post('*/blog/*', () => log('[post] first')),
+  http.post('*/blog/article', () => log('[post] second')),
 )
 
 beforeAll(() => {
@@ -29,7 +30,7 @@ afterAll(() => {
 })
 
 test('falls through all relevant request handlers until response is returned', async () => {
-  const response = await fetch('https://test.mswjs.io/user')
+  const response = await fetch('https://localhost/user')
   const body = await response.json()
 
   expect(body).toEqual({
@@ -41,7 +42,9 @@ test('falls through all relevant request handlers until response is returned', a
 })
 
 test('falls through all relevant handlers even if none return response', async () => {
-  const response = await fetch('https://test.mswjs.io/blog/article', {
+  await using httpServer = await createTestHttpServer()
+
+  const response = await fetch(httpServer.http.url('/blog/article'), {
     method: 'POST',
   })
   const { status } = response

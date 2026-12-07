@@ -3,12 +3,12 @@ import { defineTestNetwork, expect } from '../../setup/vitest-helpers'
 
 function createResponseLogRegexp(username: string): RegExp {
   return new RegExp(
-    `^\\[MSW\\] \\d{2}:\\d{2}:\\d{2} GET https://example\\.com/users/${username} 200 OK$`,
+    `^\\[MSW\\] \\d{2}:\\d{2}:\\d{2} GET https://localhost/users/${username} 200 OK$`,
   )
 }
 
 const handlers = [
-  http.get('https://example.com/users/:username', ({ params }) => {
+  http.get('https://localhost/users/:username', ({ params }) => {
     const { username } = params
 
     return HttpResponse.json({
@@ -40,7 +40,7 @@ test('prints the response info to the console', async ({
   }
 
   const firstResponseLogRegexp = createResponseLogRegexp('octocat')
-  const firstResponse = await fetch('https://example.com/users/octocat')
+  const firstResponse = await fetch('https://localhost/users/octocat')
   expect(firstResponse.status()).toBe(200)
 
   if (task.file.projectName === 'browser') {
@@ -50,7 +50,7 @@ test('prints the response info to the console', async ({
   }
 
   const secondResponseLogRegExp = createResponseLogRegexp('john.doe')
-  const secondResponse = await fetch('https://example.com/users/john.doe')
+  const secondResponse = await fetch('https://localhost/users/john.doe')
   expect(secondResponse.status()).toBe(200)
 
   if (task.file.projectName === 'browser') {

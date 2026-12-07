@@ -52,7 +52,7 @@ test('forwards incoming server events to the client once connected', async ({
 test('throws an error when connecting to a non-existing server', async ({
   network,
 }) => {
-  const serverUrl = 'ws://non-existing-websocket-address.com'
+  const serverUrl = 'ws://localhost:1'
   const service = ws.link(serverUrl)
   network.use(
     service.addEventListener('connection', ({ server }) => {

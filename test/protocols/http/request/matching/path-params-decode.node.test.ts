@@ -4,7 +4,7 @@ import { setupServer } from 'msw/node'
 
 const server = setupServer(
   http.get<{ url: string }>(
-    'https://test.mswjs.io/reflect-url/:url',
+    'https://localhost/reflect-url/:url',
     ({ params }) => {
       return HttpResponse.json({ url: params.url })
     },
@@ -20,10 +20,10 @@ afterAll(() => {
 })
 
 test('decodes url componets', async () => {
-  const url = 'http://example.com:5001/example'
+  const url = 'http://localhost:5001/example'
 
   const response = await fetch(
-    `https://test.mswjs.io/reflect-url/${encodeURIComponent(url)}`,
+    `https://localhost/reflect-url/${encodeURIComponent(url)}`,
   )
 
   expect(response.status).toBe(200)

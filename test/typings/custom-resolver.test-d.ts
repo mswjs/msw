@@ -14,7 +14,7 @@ import {
   type GraphQLResponseResolver,
 } from 'msw/graphql'
 
-const api = graphql.link('https://api.example.com/graphql')
+const api = graphql.link('https://localhost/graphql')
 
 test('custom http resolver has correct parameters type', () => {
   /**

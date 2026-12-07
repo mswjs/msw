@@ -2,7 +2,7 @@ import { http, HttpResponse } from 'msw'
 import { defineTestNetwork, expect } from '../../setup/vitest-helpers'
 
 const handlers = [
-  http.get('https://test.mswjs.io/', () => {
+  http.get('https://localhost/', () => {
     return HttpResponse.json(
       { mocked: true },
       {
@@ -22,7 +22,7 @@ const test = defineTestNetwork({ handlers })
 test('composes various context utilities into a valid mocked response', async ({
   fetch,
 }) => {
-  const response = await fetch('https://test.mswjs.io/')
+  const response = await fetch('https://localhost/')
   const headers = await response.allHeaders()
   const body = await response.json()
 

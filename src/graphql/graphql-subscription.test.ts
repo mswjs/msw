@@ -67,7 +67,7 @@ describe('predicate', () => {
 
   test('returns false for a non-matching WebSocket connection url', () => {
     const handler = subscription('OnCommentAdded', () => {})
-    const url = 'ws://example.com/chat'
+    const url = 'ws://localhost/chat'
     const parsedResult = handler.parse({ url })
 
     expect(handler.predicate({ url, parsedResult })).toBe(false)

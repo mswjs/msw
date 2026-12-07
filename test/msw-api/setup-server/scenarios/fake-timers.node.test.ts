@@ -26,25 +26,25 @@ afterAll(() => {
 
 test('supports fake timers without any delay in the handlers', async () => {
   server.use(
-    http.get('https://test.mswjs.io/pull', () => {
+    http.get('https://localhost/pull', () => {
       return HttpResponse.json({ status: 'pulled' })
     }),
   )
 
-  const response = await fetch('https://test.mswjs.io/pull')
+  const response = await fetch('https://localhost/pull')
   await expect(response.json()).resolves.toEqual({ status: 'pulled' })
 })
 
 test('delays the response when advancing the fake timers', async () => {
   server.use(
-    http.get('https://test.mswjs.io/delayed', async () => {
+    http.get('https://localhost/delayed', async () => {
       await delay(500)
       return HttpResponse.text('john')
     }),
   )
 
   const responseListener = vi.fn()
-  const responsePromise = fetch('https://test.mswjs.io/delayed').then(
+  const responsePromise = fetch('https://localhost/delayed').then(
     (response) => {
       responseListener(response)
       return response

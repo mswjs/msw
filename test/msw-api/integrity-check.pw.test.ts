@@ -10,7 +10,7 @@ import { http, HttpResponse } from 'msw'
 import { setupWorker } from 'msw/browser'
 
 const worker = setupWorker(
-  http.get('https://example.com/users/octocat', () => {
+  http.get('https://localhost/users/octocat', () => {
     return HttpResponse.json({ mocked: true })
   }),
 )
@@ -23,7 +23,7 @@ import { http, HttpResponse } from 'msw'
 import { setupWorker } from 'msw/browser'
 
 const worker = setupWorker(
-  http.get('https://example.com/users/:username', () => {
+  http.get('https://localhost/users/:username', () => {
     return HttpResponse.json({
       mocked: true,
     })
@@ -52,7 +52,7 @@ test('activates the worker without errors given the latest integrity', async ({
 
   expect(consoleSpy.get('error')).toBeUndefined()
 
-  const response = await fetch('https://example.com/users/octocat')
+  const response = await fetch('https://localhost/users/octocat')
   const body = await response.json()
 
   expect(response.fromServiceWorker()).toBe(true)
@@ -115,7 +115,7 @@ You can also automate this process and make the worker script update automatical
     )
 
   // Still keeps the mocking enabled.
-  const response = await fetch('https://example.com/users/octocat')
+  const response = await fetch('https://localhost/users/octocat')
   const body = await response.json()
 
   expect(response.fromServiceWorker()).toBe(true)

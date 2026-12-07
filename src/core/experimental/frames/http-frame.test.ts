@@ -132,7 +132,7 @@ test('resolves a non-matching request', async () => {
 
   const matches = await frame.resolve(
     [
-      http.get('http://example.com/resource', () => {
+      http.get('http://localhost/resource', () => {
         return new Response(null, { status: 204 })
       }),
     ],

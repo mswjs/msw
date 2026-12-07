@@ -2,13 +2,13 @@ import { http, HttpResponse } from 'msw'
 import { defineTestNetwork, expect } from '../../setup/vitest-helpers'
 
 const handlers = [
-  http.get('https://test.mswjs.io/api/books', ({ request }) => {
+  http.get('https://localhost/api/books', ({ request }) => {
     const url = new URL(request.url)
     const bookId = url.searchParams.get('id')
 
     return HttpResponse.json({ bookId })
   }),
-  http.post('https://test.mswjs.io/products', ({ request }) => {
+  http.post('https://localhost/products', ({ request }) => {
     const url = new URL(request.url)
     const productIds = url.searchParams.getAll('id')
 
@@ -19,7 +19,7 @@ const handlers = [
 const test = defineTestNetwork({ handlers })
 
 test('retrieves a single request URL query parameter', async ({ fetch }) => {
-  const response = await fetch('https://test.mswjs.io/api/books?id=abc-123')
+  const response = await fetch('https://localhost/api/books?id=abc-123')
   const status = response.status()
   const body = await response.json()
 
@@ -31,12 +31,9 @@ test('retrieves a single request URL query parameter', async ({ fetch }) => {
 })
 
 test('retrieves multiple request URL query parameters', async ({ fetch }) => {
-  const response = await fetch(
-    'https://test.mswjs.io/products?id=1&id=2&id=3',
-    {
-      method: 'POST',
-    },
-  )
+  const response = await fetch('https://localhost/products?id=1&id=2&id=3', {
+    method: 'POST',
+  })
   const status = response.status()
   const body = await response.json()
 

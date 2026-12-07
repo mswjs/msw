@@ -12,7 +12,7 @@ import { graphql, type GraphQLHandler } from 'msw/graphql'
 import { setupServer } from 'msw/node'
 import { setupWorker } from 'msw/browser'
 
-const api = graphql.link('https://api.example.com/graphql')
+const api = graphql.link('https://localhost/graphql')
 
 test('handler types extend the AnyHandler type', () => {
   expectTypeOf<RequestHandler>().toExtend<AnyHandler>()

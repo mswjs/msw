@@ -5,7 +5,7 @@ test('throws an error given an Array of request handlers to "setupServer"', () =
   const createServer = () => {
     // @ts-expect-error intentionally invalid parameters for setupServer to force it to throw
     return setupServer([
-      http.get('https://test.mswjs.io/book/:bookId', () => {
+      http.get('https://localhost/book/:bookId', () => {
         return HttpResponse.json({ title: 'Original title' })
       }),
     ])

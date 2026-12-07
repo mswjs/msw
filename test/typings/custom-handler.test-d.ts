@@ -7,7 +7,7 @@ const generateHttpHandler: HttpRequestHandler = (path, resolver, options) => {
   return http.get(path, resolver, options)
 }
 
-const api = graphql.link('https://api.example.com/graphql')
+const api = graphql.link('https://localhost/graphql')
 
 const generateGraphQLHandler: GraphQLRequestHandler = (
   operationName,

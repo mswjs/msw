@@ -40,7 +40,7 @@ test('sends data to multiple clients on connection', async ({
 
     await page.evaluate(async () => {
       const { setupWorker, ws } = window.msw
-      const service = ws.link('wss://example.com')
+      const service = ws.link('wss://localhost')
 
       const worker = setupWorker(
         service.addEventListener('connection', ({ client }) => {
@@ -51,7 +51,7 @@ test('sends data to multiple clients on connection', async ({
     })
 
     return page.evaluate(async () => {
-      const socket = new WebSocket('wss://example.com')
+      const socket = new WebSocket('wss://localhost')
       return new Promise<string>((resolve, reject) => {
         socket.onmessage = (event) => {
           resolve(event.data)

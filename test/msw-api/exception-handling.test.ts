@@ -2,7 +2,7 @@ import { http } from 'msw'
 import { defineTestNetwork, expect } from '../setup/vitest-helpers'
 
 const handlers = [
-  http.get('https://api.github.com/users/:username', () => {
+  http.get('https://localhost/users/:username', () => {
     // @ts-expect-error nonExisting should not be defined
     nonExisting()
     return
@@ -18,7 +18,7 @@ test('transforms uncaught exceptions into a 500 response', async ({
 }) => {
   const consoleSpy = spyOnConsole()
 
-  const response = await fetch('https://api.github.com/users/octocat')
+  const response = await fetch('https://localhost/users/octocat')
 
   expect(response.status()).toBe(500)
   expect(response.statusText()).toBe(

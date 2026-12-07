@@ -66,7 +66,7 @@ test('treats requests to node modules served over HTTP as common assets', () => 
 
 test('does not treat node modules in the hostname as common assets', () => {
   expect(
-    isCommonAssetRequest(new Request('http://node_modules.example.com/api')),
+    isCommonAssetRequest(new Request('http://node_modules.localhost/api')),
   ).toBe(false)
 })
 
@@ -276,7 +276,7 @@ test('treats nested asset paths as common assets', () => {
     ),
   ).toBe(true)
   expect(
-    isCommonAssetRequest(new Request('https://cdn.example.com/v1/bundle.js')),
+    isCommonAssetRequest(new Request('https://localhost/v1/bundle.js')),
   ).toBe(true)
 })
 
@@ -340,7 +340,7 @@ test('does not treat API requests as common assets', () => {
     false,
   )
   expect(
-    isCommonAssetRequest(new Request('https://api.example.com/v1/users/123')),
+    isCommonAssetRequest(new Request('https://localhost/v1/users/123')),
   ).toBe(false)
   expect(isCommonAssetRequest(new Request('http://localhost/graphql'))).toBe(
     false,

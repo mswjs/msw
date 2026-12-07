@@ -53,7 +53,7 @@ afterAll(() => {
 
 test('responds with a ReadableStream', async () => {
   server.use(
-    http.get('https://api.example.com/stream', () => {
+    http.get('https://localhost/stream', () => {
       const stream = new ReadableStream({
         start(controller) {
           controller.enqueue(encoder.encode('hello'))
@@ -70,7 +70,7 @@ test('responds with a ReadableStream', async () => {
     }),
   )
 
-  const response = await fetch('https://api.example.com/stream')
+  const response = await fetch('https://localhost/stream')
 
   expect(response.status).toBe(200)
   expect(response.statusText).toBe('OK')
@@ -82,7 +82,7 @@ test('responds with a ReadableStream', async () => {
 
 test('supports delays when enqueuing chunks', async () => {
   server.use(
-    http.get('https://api.example.com/stream', () => {
+    http.get('https://localhost/stream', () => {
       const stream = new ReadableStream({
         async start(controller) {
           controller.enqueue(encoder.encode('first'))
@@ -106,7 +106,7 @@ test('supports delays when enqueuing chunks', async () => {
   )
 
   await new Promise<void>((resolve, reject) => {
-    const request = https.get('https://api.example.com/stream', (response) => {
+    const request = https.get('https://localhost/stream', (response) => {
       const chunks: Array<{ buffer: Buffer; timestamp: number }> = []
 
       response.on('data', (data) => {

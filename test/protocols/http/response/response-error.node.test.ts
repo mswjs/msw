@@ -18,12 +18,12 @@ afterAll(() => {
 
 test('responds with a mocked error response using "Response.error" shorthand', async () => {
   server.use(
-    http.get('https://api.example.com/resource', () => {
+    http.get('https://localhost/resource', () => {
       return Response.error()
     }),
   )
 
-  const responseError = await fetch('https://api.example.com/resource')
+  const responseError = await fetch('https://localhost/resource')
     .then(() => null)
     .catch((error) => error)
 

@@ -7,7 +7,7 @@ describe(shouldBypassRequest, () => {
   test('returns true for a request with bypass header', () => {
     expect(
       shouldBypassRequest(
-        new Request('http://example.com', {
+        new Request('http://localhost', {
           headers: {
             accept: 'msw/passthrough',
           },
@@ -17,13 +17,13 @@ describe(shouldBypassRequest, () => {
   })
 
   test('returns false for a regular request', () => {
-    expect(shouldBypassRequest(new Request('http://example.com'))).toBe(false)
+    expect(shouldBypassRequest(new Request('http://localhost'))).toBe(false)
   })
 })
 
 describe(deleteRequestPassthroughHeader, () => {
   test('removes the bypass header from the request', () => {
-    const request = new Request('http://example.com', {
+    const request = new Request('http://localhost', {
       headers: {
         accept: 'msw/passthrough',
       },
@@ -33,7 +33,7 @@ describe(deleteRequestPassthroughHeader, () => {
   })
 
   test('does not remove other headers', () => {
-    const request = new Request('http://example.com', {
+    const request = new Request('http://localhost', {
       headers: {
         accept: 'msw/passthrough',
         'content-type': 'application/json',

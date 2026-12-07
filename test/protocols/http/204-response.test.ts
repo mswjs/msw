@@ -2,7 +2,7 @@ import { http, HttpResponse } from 'msw'
 import { defineTestNetwork, expect } from '../../setup/vitest-helpers'
 
 const handlers = [
-  http.get('https://example.com/users/:username', ({ params }) => {
+  http.get('https://localhost/users/:username', ({ params }) => {
     const { username } = params
 
     return HttpResponse.json({

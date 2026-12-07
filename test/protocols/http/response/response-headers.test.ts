@@ -6,7 +6,7 @@ test('supports setting a header with multiple values on the mocked response', as
   fetch,
 }) => {
   network.use(
-    http.get('https://test.mswjs.io', () => {
+    http.get('https://localhost', () => {
       return HttpResponse.json(
         {
           mocked: true,
@@ -22,7 +22,7 @@ test('supports setting a header with multiple values on the mocked response', as
     }),
   )
 
-  const response = await fetch('https://test.mswjs.io')
+  const response = await fetch('https://localhost')
   const status = response.status()
   const headers = await response.allHeaders()
 

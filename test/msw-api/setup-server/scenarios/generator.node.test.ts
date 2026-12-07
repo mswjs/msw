@@ -4,7 +4,7 @@ import { setupServer } from 'msw/node'
 
 const server = setupServer(
   http.get<{ maxCount: string }>(
-    'https://example.com/polling/:maxCount',
+    'https://localhost/polling/:maxCount',
     function* ({ params }) {
       const maxCount = parseInt(params.maxCount)
       let count = 0
@@ -25,7 +25,7 @@ const server = setupServer(
   ),
 
   http.get<{ maxCount: string }>(
-    'https://example.com/polling/once/:maxCount',
+    'https://localhost/polling/once/:maxCount',
     function* ({ params }) {
       const maxCount = parseInt(params.maxCount)
       let count = 0
@@ -46,7 +46,7 @@ const server = setupServer(
     { once: true },
   ),
   http.get<{ maxCount: string }>(
-    'https://example.com/polling/once/:maxCount',
+    'https://localhost/polling/once/:maxCount',
     () => {
       return HttpResponse.json({ status: 'done' })
     },
@@ -68,7 +68,7 @@ test('supports generator as the response resolver', async () => {
   }
 
   const assertRequest = async (expectedBody: ExpectedResponseBody) => {
-    const response = await fetch('https://example.com/polling/3')
+    const response = await fetch('https://localhost/polling/3')
     const body = await response.json()
     expect(response.status).toBe(200)
     expect(body).toEqual(expectedBody)
@@ -94,7 +94,7 @@ test('supports one-time handlers with the generator as the response resolver', a
     | { status: 'done' }
 
   const assertRequest = async (expectedBody: ExpectedResponseBody) => {
-    const response = await fetch('https://example.com/polling/once/3')
+    const response = await fetch('https://localhost/polling/once/3')
     const body = await response.json()
     expect(response.status).toBe(200)
     expect(body).toEqual(expectedBody)

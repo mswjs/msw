@@ -3,7 +3,7 @@ import { matchRequestUrl } from './match-request-url'
 
 test('returns true when matched against a string URL', () => {
   expect(
-    matchRequestUrl(new URL('https://test.mswjs.io'), 'https://test.mswjs.io'),
+    matchRequestUrl(new URL('https://localhost'), 'https://localhost'),
   ).toEqual({
     matches: true,
     params: {},
@@ -12,7 +12,7 @@ test('returns true when matched against a string URL', () => {
 
 test('returns false when a string URL does not match', () => {
   expect(
-    matchRequestUrl(new URL('https://test.mswjs.io'), 'https://google.com'),
+    matchRequestUrl(new URL('https://localhost'), 'https://other.localhost'),
   ).toEqual({
     matches: false,
     params: {},
@@ -20,45 +20,37 @@ test('returns false when a string URL does not match', () => {
 })
 
 test('returns true when matched against a RegExp', () => {
-  expect(
-    matchRequestUrl(new URL('https://test.mswjs.io'), /test\.mswjs\.io/),
-  ).toEqual({
+  expect(matchRequestUrl(new URL('https://localhost'), /localhost/)).toEqual({
     matches: true,
     params: {},
   })
 })
 
 test('returns false when a RegExp does not match', () => {
-  expect(matchRequestUrl(new URL('https://test.mswjs.io'), /foo\.bar/)).toEqual(
-    {
-      matches: false,
-      params: {},
-    },
-  )
-
-  expect(
-    matchRequestUrl(new URL('https://test.mswjs.io'), /foo\.bar/g),
-  ).toEqual({
+  expect(matchRequestUrl(new URL('https://localhost'), /foo\.bar/)).toEqual({
     matches: false,
     params: {},
   })
 
-  expect(matchRequestUrl(new URL('https://test.mswjs.io'), /foo(.+)/)).toEqual({
+  expect(matchRequestUrl(new URL('https://localhost'), /foo\.bar/g)).toEqual({
     matches: false,
     params: {},
   })
 
-  expect(matchRequestUrl(new URL('https://test.mswjs.io'), /foo(.+)/g)).toEqual(
-    {
-      matches: false,
-      params: {},
-    },
-  )
+  expect(matchRequestUrl(new URL('https://localhost'), /foo(.+)/)).toEqual({
+    matches: false,
+    params: {},
+  })
+
+  expect(matchRequestUrl(new URL('https://localhost'), /foo(.+)/g)).toEqual({
+    matches: false,
+    params: {},
+  })
 })
 
 test('ignores query parameters when matching against a RegExp', () => {
   expect(
-    matchRequestUrl(new URL('https://test.mswjs.io/path?foo=bar'), /\/path$/),
+    matchRequestUrl(new URL('https://localhost/path?foo=bar'), /\/path$/),
   ).toEqual({
     matches: true,
     params: {},
@@ -67,7 +59,7 @@ test('ignores query parameters when matching against a RegExp', () => {
 
 test('parses matching RegExp groups into index-based parameters', () => {
   expect(
-    matchRequestUrl(new URL('https://test.mswjs.io/path'), /(.+)\.mswjs\.io/g),
+    matchRequestUrl(new URL('https://test.localhost/path'), /(.+)\.localhost/g),
   ).toEqual({
     matches: true,
     params: {
@@ -77,8 +69,8 @@ test('parses matching RegExp groups into index-based parameters', () => {
 
   expect(
     matchRequestUrl(
-      new URL('https://test.mswjs.io/path'),
-      /https:\/\/(.+)\.mswjs\.io\/(.+)/g,
+      new URL('https://test.localhost/path'),
+      /https:\/\/(.+)\.localhost\/(.+)/g,
     ),
   ).toEqual({
     matches: true,
@@ -92,8 +84,8 @@ test('parses matching RegExp groups into index-based parameters', () => {
 test('returns true when matching optional path parameters in the middle of the path', () => {
   expect(
     matchRequestUrl(
-      new URL('https://test.mswjs.io/user/abc-123/settings'),
-      'https://test.mswjs.io/user/:userId?/settings',
+      new URL('https://localhost/user/abc-123/settings'),
+      'https://localhost/user/:userId?/settings',
     ),
   ).toEqual({
     matches: true,
@@ -104,8 +96,8 @@ test('returns true when matching optional path parameters in the middle of the p
 
   expect(
     matchRequestUrl(
-      new URL('https://test.mswjs.io/user/settings'),
-      'https://test.mswjs.io/user/:userId?/settings',
+      new URL('https://localhost/user/settings'),
+      'https://localhost/user/:userId?/settings',
     ),
   ).toEqual({
     matches: true,
@@ -114,8 +106,8 @@ test('returns true when matching optional path parameters in the middle of the p
 
   expect(
     matchRequestUrl(
-      new URL('https://test.mswjs.io/user/abc-123'),
-      'https://test.mswjs.io/user/:userId?/settings',
+      new URL('https://localhost/user/abc-123'),
+      'https://localhost/user/:userId?/settings',
     ),
   ).toEqual({
     matches: false,
@@ -126,8 +118,8 @@ test('returns true when matching optional path parameters in the middle of the p
 test('returns true when matching optional path parameters separated by a dot', () => {
   expect(
     matchRequestUrl(
-      new URL('https://test.mswjs.io/files/report.pdf'),
-      'https://test.mswjs.io/files/:name?.:ext?',
+      new URL('https://localhost/files/report.pdf'),
+      'https://localhost/files/:name?.:ext?',
     ),
   ).toEqual({
     matches: true,

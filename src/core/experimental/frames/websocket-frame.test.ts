@@ -142,7 +142,7 @@ test('resolves a non-matching connection', async () => {
   const connectionListener = vi.fn()
   const unhandledFrameCallback = vi.fn()
 
-  const api = ws.link('ws://example.com/api')
+  const api = ws.link('ws://localhost/other')
   const matches = await frame.resolve(
     [api.addEventListener('connection', connectionListener)],
     unhandledFrameCallback,

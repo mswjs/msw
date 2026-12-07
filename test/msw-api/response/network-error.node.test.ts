@@ -3,7 +3,7 @@ import { http, HttpResponse } from 'msw'
 import { setupServer } from 'msw/node'
 
 const server = setupServer(
-  http.get('http://example.com/user', () => {
+  http.get('http://localhost/user', () => {
     return HttpResponse.error()
   }),
 )
@@ -12,5 +12,5 @@ beforeAll(() => server.listen())
 afterAll(() => server.close())
 
 test('throws a network error when used with fetch', async () => {
-  await expect(fetch('http://example.com/user')).rejects.toThrow('fetch failed')
+  await expect(fetch('http://localhost/user')).rejects.toThrow('fetch failed')
 })

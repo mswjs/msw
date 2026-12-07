@@ -2,18 +2,18 @@ import { http, HttpResponse } from 'msw'
 import { defineTestNetwork, expect } from '../../../../setup/vitest-helpers'
 
 const handlers = [
-  http.get('https://api.github.com/made-up', () => {
+  http.get('https://localhost/made-up', () => {
     return HttpResponse.json({ mocked: true })
   }),
-  http.get('https://test.mswjs.io/messages/:messageId', ({ params }) => {
+  http.get('https://localhost/messages/:messageId', ({ params }) => {
     const { messageId } = params
     return HttpResponse.json({ messageId })
   }),
-  http.get('https://test.mswjs.io/messages/:messageId/items', ({ params }) => {
+  http.get('https://localhost/messages/:messageId/items', ({ params }) => {
     const { messageId } = params
     return HttpResponse.json({ messageId })
   }),
-  http.get(/(.+?)\.google\.com\/path/, () => {
+  http.get(/(.+?)\.localhost\/path/, () => {
     return HttpResponse.json({ mocked: true })
   }),
   http.get(`*/resource\\('id'\\)`, () => {
@@ -38,7 +38,7 @@ const test = defineTestNetwork({ handlers })
 test('matches an exact string with the same request URL with a trailing slash', async ({
   fetch,
 }) => {
-  const response = await fetch('https://api.github.com/made-up/')
+  const response = await fetch('https://localhost/made-up/')
 
   expect(response.status()).toEqual(200)
   expect(response.fromServiceWorker()).toBe(true)
@@ -59,7 +59,7 @@ test('does not match an exact string with a different request URL with a trailin
 test('matches an exact string with the same request URL without a trailing slash', async ({
   fetch,
 }) => {
-  const response = await fetch('https://api.github.com/made-up')
+  const response = await fetch('https://localhost/made-up')
 
   expect(response.status()).toEqual(200)
   expect(response.fromServiceWorker()).toBe(true)
@@ -78,7 +78,7 @@ test('does not match an exact string with a different request URL without a trai
 })
 
 test('matches a mask against a matching request URL', async ({ fetch }) => {
-  const response = await fetch('https://test.mswjs.io/messages/abc-123')
+  const response = await fetch('https://localhost/messages/abc-123')
 
   expect(response.status()).toEqual(200)
   expect(response.fromServiceWorker()).toBe(true)
@@ -91,7 +91,7 @@ test('ignores query parameters when matching a mask against a matching request U
   fetch,
 }) => {
   const response = await fetch(
-    'https://test.mswjs.io/messages/abc-123/items?hello=true',
+    'https://localhost/messages/abc-123/items?hello=true',
   )
 
   expect(response.status()).toEqual(200)
@@ -111,7 +111,7 @@ test('does not match a mask against a non-matching request URL', async ({
 })
 
 test('matches a RegExp against a matching request URL', async ({ fetch }) => {
-  const response = await fetch('https://mswjs.google.com/path')
+  const response = await fetch('https://api.localhost/path')
 
   expect(response.status()).toEqual(200)
   expect(response.fromServiceWorker()).toBe(true)

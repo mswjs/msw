@@ -29,7 +29,7 @@ test.concurrent(
   'resolves outgoing events using initial handlers',
   server.boundary(async () => {
     const messageListener = vi.fn()
-    const ws = new WebSocket('wss://example.com')
+    const ws = new WebSocket('wss://localhost')
     ws.onmessage = (event) => messageListener(event.data)
     ws.onopen = () => ws.send('hello')
 
@@ -58,7 +58,7 @@ test.concurrent(
     )
 
     const messageListener = vi.fn()
-    const ws = new WebSocket('wss://example.com')
+    const ws = new WebSocket('wss://localhost')
     ws.onmessage = (event) => messageListener(event.data)
     ws.onopen = () => ws.send('hello')
 
@@ -87,7 +87,7 @@ test.concurrent(
     )
 
     const messageListener = vi.fn()
-    const ws = new WebSocket('wss://example.com')
+    const ws = new WebSocket('wss://localhost')
     ws.onmessage = (event) => messageListener(event.data)
     ws.onopen = () => ws.send('hello')
 
@@ -120,7 +120,7 @@ test.concurrent(
     )
 
     const messageListener = vi.fn()
-    const ws = new WebSocket('wss://example.com')
+    const ws = new WebSocket('wss://localhost')
     ws.onmessage = (event) => messageListener(event.data)
     ws.onopen = () => ws.send('hello')
 
@@ -150,7 +150,7 @@ test.concurrent(
     )
 
     const messageListener = vi.fn()
-    const ws = new WebSocket('wss://example.com')
+    const ws = new WebSocket('wss://localhost')
     ws.onmessage = (event) => {
       messageListener(event.data)
 

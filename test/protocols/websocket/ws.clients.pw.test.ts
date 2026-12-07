@@ -40,7 +40,7 @@ test('returns the number of active clients in the same runtime', async ({
   })
   await page.evaluate(async () => {
     const { setupWorker, ws } = window.msw
-    const service = ws.link('wss://example.com')
+    const service = ws.link('wss://localhost')
     const worker = setupWorker(service.addEventListener('connection', () => {}))
     window.link = service
     await worker.start()
@@ -49,7 +49,7 @@ test('returns the number of active clients in the same runtime', async ({
   expect(await page.evaluate(() => window.link.clients.size)).toBe(0)
 
   await page.evaluate(async () => {
-    const socket = new WebSocket('wss://example.com')
+    const socket = new WebSocket('wss://localhost')
     await new Promise((resolve) => {
       socket.onopen = resolve
     })
@@ -59,7 +59,7 @@ test('returns the number of active clients in the same runtime', async ({
   ).resolves.toBeTruthy()
 
   await page.evaluate(async () => {
-    const socket = new WebSocket('wss://example.com')
+    const socket = new WebSocket('wss://localhost')
     await new Promise((resolve) => {
       socket.onopen = resolve
     })
@@ -87,7 +87,7 @@ test('returns the number of active clients across different runtimes', async ({
     })
     await page.evaluate(async () => {
       const { setupWorker, ws } = window.msw
-      const service = ws.link('wss://example.com')
+      const service = ws.link('wss://localhost')
       const worker = setupWorker(
         service.addEventListener('connection', () => {}),
       )
@@ -97,7 +97,7 @@ test('returns the number of active clients across different runtimes', async ({
   }
 
   await pageOne.evaluate(async () => {
-    const socket = new WebSocket('wss://example.com')
+    const socket = new WebSocket('wss://localhost')
     await new Promise((resolve) => {
       socket.onopen = resolve
     })
@@ -111,7 +111,7 @@ test('returns the number of active clients across different runtimes', async ({
   ).resolves.toBeTruthy()
 
   await pageTwo.evaluate(async () => {
-    const socket = new WebSocket('wss://example.com')
+    const socket = new WebSocket('wss://localhost')
     await new Promise((resolve) => {
       socket.onopen = resolve
     })
@@ -143,7 +143,7 @@ test('broadcasts messages across runtimes', async ({
     })
     await page.evaluate(async () => {
       const { setupWorker, ws } = window.msw
-      const service = ws.link('wss://example.com')
+      const service = ws.link('wss://localhost')
       window.link = service
 
       const worker = setupWorker(
@@ -156,7 +156,7 @@ test('broadcasts messages across runtimes', async ({
       await worker.start()
 
       window.messages = []
-      const socket = new WebSocket('wss://example.com')
+      const socket = new WebSocket('wss://localhost')
       window.ws = socket
       socket.onmessage = (event) => {
         window.messages.push(event.data)
@@ -210,7 +210,7 @@ test('clears the list of clients when the worker is stopped', async ({
   })
   await page.evaluate(async () => {
     const { setupWorker, ws } = window.msw
-    const service = ws.link('wss://example.com')
+    const service = ws.link('wss://localhost')
     const worker = setupWorker(service.addEventListener('connection', () => {}))
     window.link = service
     window.worker = worker
@@ -222,7 +222,7 @@ test('clears the list of clients when the worker is stopped', async ({
   ).resolves.toBeTruthy()
 
   await page.evaluate(async () => {
-    const socket = new WebSocket('wss://example.com')
+    const socket = new WebSocket('wss://localhost')
     await new Promise((resolve) => {
       socket.onopen = resolve
     })
@@ -253,7 +253,7 @@ test('clears the list of clients when the page is reloaded', async ({
     })
     await page.evaluate(async () => {
       const { setupWorker, ws } = window.msw
-      const service = ws.link('wss://example.com')
+      const service = ws.link('wss://localhost')
       const worker = setupWorker(
         service.addEventListener('connection', () => {}),
       )
@@ -269,7 +269,7 @@ test('clears the list of clients when the page is reloaded', async ({
   ).resolves.toBeTruthy()
 
   await page.evaluate(async () => {
-    const socket = new WebSocket('wss://example.com')
+    const socket = new WebSocket('wss://localhost')
     await new Promise((resolve) => {
       socket.onopen = resolve
     })

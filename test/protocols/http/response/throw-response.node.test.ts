@@ -18,14 +18,14 @@ afterAll(() => {
 
 test('supports throwing a plain Response in a response resolver', async () => {
   server.use(
-    http.get('https://example.com/', () => {
+    http.get('https://localhost/', () => {
       // You can throw a Response instance in a response resolver
       // to short-circuit its execution and respond "early".
       throw new Response('hello world')
     }),
   )
 
-  const response = await fetch('https://example.com')
+  const response = await fetch('https://localhost')
 
   expect(response.status).toBe(200)
   await expect(response.text()).resolves.toBe('hello world')
@@ -33,12 +33,12 @@ test('supports throwing a plain Response in a response resolver', async () => {
 
 test('supports throwing an HttpResponse instance in a response resolver', async () => {
   server.use(
-    http.get('https://example.com/', () => {
+    http.get('https://localhost/', () => {
       throw HttpResponse.text('hello world')
     }),
   )
 
-  const response = await fetch('https://example.com')
+  const response = await fetch('https://localhost')
 
   expect(response.status).toBe(200)
   expect(response.headers.get('Content-Type')).toBe('text/plain')
@@ -47,12 +47,12 @@ test('supports throwing an HttpResponse instance in a response resolver', async 
 
 test('supports throwing an error response in a response resolver', async () => {
   server.use(
-    http.get('https://example.com/', () => {
+    http.get('https://localhost/', () => {
       throw HttpResponse.text('not found', { status: 400 })
     }),
   )
 
-  const response = await fetch('https://example.com')
+  const response = await fetch('https://localhost')
 
   expect(response.status).toBe(400)
   expect(response.headers.get('Content-Type')).toBe('text/plain')
@@ -61,17 +61,17 @@ test('supports throwing an error response in a response resolver', async () => {
 
 test('supports throwing a network error in a response resolver', async () => {
   server.use(
-    http.get('https://example.com/', () => {
+    http.get('https://localhost/', () => {
       throw HttpResponse.error()
     }),
   )
 
-  await expect(fetch('https://example.com')).rejects.toThrow('fetch failed')
+  await expect(fetch('https://localhost')).rejects.toThrow('fetch failed')
 })
 
 test('supports middleware-style responses', async () => {
   server.use(
-    http.get('https://example.com/', ({ request }) => {
+    http.get('https://localhost/', ({ request }) => {
       const url = new URL(request.url)
 
       if (!url.searchParams.has('id')) {
@@ -82,12 +82,12 @@ test('supports middleware-style responses', async () => {
     }),
   )
 
-  const response = await fetch('https://example.com/?id=1')
+  const response = await fetch('https://localhost/?id=1')
   expect(response.status).toBe(200)
   expect(response.headers.get('Content-Type')).toBe('text/plain')
   await expect(response.text()).resolves.toBe('ok')
 
-  const errorResponse = await fetch('https://example.com/')
+  const errorResponse = await fetch('https://localhost/')
   expect(errorResponse.status).toBe(400)
   expect(errorResponse.headers.get('Content-Type')).toBe('text/plain')
   await expect(errorResponse.text()).resolves.toBe('must have id')

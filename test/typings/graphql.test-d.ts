@@ -25,7 +25,7 @@ declare function createTypedDocumentString<TResult = any, TVariables = any>(
   query: string,
 ): DocumentTypeDecoration<TResult, TVariables>
 
-const api = graphql.link('https://api.example.com/graphql')
+const api = graphql.link('https://localhost/graphql')
 
 test('graphql mutation can be used without variables generic type', () => {
   api.mutation('GetUser', () => {

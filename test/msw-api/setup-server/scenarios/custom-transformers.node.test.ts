@@ -3,7 +3,7 @@ import { http, HttpResponse } from 'msw'
 import { setupServer } from 'msw/node'
 
 const server = setupServer(
-  http.get('http://test.mswjs.io/me', () => {
+  http.get('http://localhost/me', () => {
     return new HttpResponse(
       JSONbig.stringify({
         username: 'john.maverick',
@@ -27,7 +27,7 @@ afterAll(() => {
 })
 
 test('uses custom response transformer to stringify response body', async () => {
-  const response = await fetch('http://test.mswjs.io/me')
+  const response = await fetch('http://localhost/me')
   const body = await response.text()
 
   expect(body).toEqual(

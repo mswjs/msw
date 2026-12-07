@@ -43,7 +43,7 @@ test('returns empty object for cross-origin request with "credentials: same-orig
   page,
 }) => {
   bakeCookies(['documentCookie=value'])
-  const response = await fetch('https://example.com/cookies', {
+  const response = await fetch('https://localhost/cookies', {
     credentials: 'same-origin',
   })
 
@@ -87,7 +87,7 @@ test('returns cookies for cross-origin request with "credentials: include"', asy
   page,
 }) => {
   bakeCookies(['documentCookie=value'])
-  const response = await fetch('https://example.com/cookies', {
+  const response = await fetch('https://localhost/cookies', {
     credentials: 'include',
   })
 

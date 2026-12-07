@@ -2,7 +2,7 @@ import { http, HttpResponse } from 'msw'
 import { graphql } from 'msw/graphql'
 import { setupServer } from 'msw/node'
 
-const api = graphql.link('https://api.example.com/graphql')
+const api = graphql.link('https://localhost/graphql')
 
 test('does not produce a type error when called without arguments', () => {
   setupServer()

@@ -3,8 +3,8 @@ import { graphql } from 'msw/graphql'
 import { defineTestNetwork, expect } from '../../setup/vitest-helpers'
 import { gql } from '../../support/graphql'
 
-const github = graphql.link('https://api.github.com/graphql')
-const stripe = graphql.link('https://api.stripe.com/graphql')
+const github = graphql.link('https://github.localhost/graphql')
+const stripe = graphql.link('https://stripe.localhost/graphql')
 const fallback = graphql.link('*')
 
 interface GetUserQuery {
@@ -78,7 +78,7 @@ const handlers = [
 const test = defineTestNetwork({ handlers })
 
 test('mocks a GraphQL query to the GitHub GraphQL API', async ({ query }) => {
-  const response = await query('https://api.github.com/graphql', {
+  const response = await query('https://github.localhost/graphql', {
     query: gql`
       query GetUser($username: String!) {
         user(username: $username) {
@@ -110,7 +110,7 @@ test('mocks a GraphQL query to the GitHub GraphQL API', async ({ query }) => {
 test('mocks a GraphQL mutation to the Stripe GraphQL API', async ({
   query,
 }) => {
-  const response = await query('https://api.stripe.com/graphql', {
+  const response = await query('https://stripe.localhost/graphql', {
     query: gql`
       mutation Payment($amount: Int!) {
         bankAccount {

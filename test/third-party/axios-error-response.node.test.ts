@@ -4,7 +4,7 @@ import { http, HttpResponse } from 'msw'
 import { setupServer } from 'msw/node'
 
 const server = setupServer(
-  http.get('https://example.com/resource', () => {
+  http.get('https://localhost/resource', () => {
     return HttpResponse.json({ errorMessage: 'Custom error' }, { status: 400 })
   }),
 )
@@ -18,7 +18,7 @@ afterAll(() => {
 })
 
 test('responds with an error response to axios request', async () => {
-  const error = await axios('https://example.com/resource')
+  const error = await axios('https://localhost/resource')
     .then(() => {
       throw new Error('Must reject the request Promise')
     })

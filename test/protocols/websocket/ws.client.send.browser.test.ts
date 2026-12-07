@@ -2,7 +2,7 @@ import { ws } from 'msw/ws'
 import { test, expect } from '../../setup/vitest-helpers'
 
 test('sends data to a single client on connection', async ({ network }) => {
-  const service = ws.link('wss://example.com')
+  const service = ws.link('wss://localhost')
 
   network.use(
     service.addEventListener('connection', ({ client }) => {
@@ -10,7 +10,7 @@ test('sends data to a single client on connection', async ({ network }) => {
     }),
   )
 
-  const socket = new WebSocket('wss://example.com')
+  const socket = new WebSocket('wss://localhost')
   const clientMessage = await new Promise<string>((resolve, reject) => {
     socket.onmessage = (event) => {
       resolve(event.data)
@@ -26,7 +26,7 @@ test('sends data to a single client on connection', async ({ network }) => {
 })
 
 test('sends data in response to a client message', async ({ network }) => {
-  const service = ws.link('wss://example.com')
+  const service = ws.link('wss://localhost')
 
   network.use(
     service.addEventListener('connection', ({ client }) => {
@@ -38,7 +38,7 @@ test('sends data in response to a client message', async ({ network }) => {
     }),
   )
 
-  const socket = new WebSocket('wss://example.com')
+  const socket = new WebSocket('wss://localhost')
   socket.onopen = () => {
     socket.send('ignore this')
     socket.send('hello')

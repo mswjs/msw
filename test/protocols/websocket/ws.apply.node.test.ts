@@ -10,22 +10,22 @@ afterEach(() => {
 test('patches WebSocket class even if no event handlers were defined', () => {
   server.listen()
 
-  const raw = new WebSocket('wss://example.com')
+  const raw = new WebSocket('wss://localhost')
   expect(raw.constructor.name).toBe('WebSocketOverride')
   expect(raw).toBeInstanceOf(EventTarget)
 })
 
 test('does not patch WebSocket class until server.listen() is called', () => {
-  const api = ws.link('wss://example.com')
+  const api = ws.link('wss://localhost')
   server.use(api.addEventListener('connection', () => {}))
 
-  const raw = new WebSocket('wss://example.com')
+  const raw = new WebSocket('wss://localhost')
   expect(raw.constructor.name).toBe('WebSocket')
   expect(raw).toBeInstanceOf(EventTarget)
 
   server.listen()
 
-  const mocked = new WebSocket('wss://example.com')
+  const mocked = new WebSocket('wss://localhost')
   expect(mocked.constructor.name).not.toBe('WebSocket')
   expect(mocked).toBeInstanceOf(EventTarget)
 })

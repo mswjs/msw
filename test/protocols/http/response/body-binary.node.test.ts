@@ -9,7 +9,7 @@ function getImageBuffer() {
 }
 
 const server = setupServer(
-  http.get('http://test.mswjs.io/image', () => {
+  http.get('http://localhost/image', () => {
     const imageBuffer = getImageBuffer()
 
     return HttpResponse.arrayBuffer(imageBuffer, {
@@ -25,7 +25,7 @@ beforeAll(() => server.listen())
 afterAll(() => server.close())
 
 test('returns given buffer in the mocked response', async () => {
-  const response = await fetch('http://test.mswjs.io/image')
+  const response = await fetch('http://localhost/image')
   const actualImageBuffer = await response.arrayBuffer()
   const expectedImageBuffer = getImageBuffer()
 
@@ -39,7 +39,7 @@ test('returns given buffer in the mocked response', async () => {
 })
 
 test('returns given blob in the mocked response', async () => {
-  const response = await fetch('http://test.mswjs.io/image')
+  const response = await fetch('http://localhost/image')
   const blob = await response.blob()
   const expectedImageBuffer = getImageBuffer()
 

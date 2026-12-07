@@ -2,7 +2,7 @@ import { http, HttpResponse } from 'msw'
 import { defineTestNetwork, expect } from '../../setup/vitest-helpers'
 
 const handlers = [
-  http.get('https://api.github.com/users/octocat', () => {
+  http.get('https://localhost/users/octocat', () => {
     return HttpResponse.json({ mocked: true })
   }),
 ]
@@ -10,7 +10,7 @@ const handlers = [
 const test = defineTestNetwork({ handlers })
 
 test('mocks a response to an XMLHttpRequest', async ({ page }) => {
-  const REQUEST_URL = 'https://api.github.com/users/octocat'
+  const REQUEST_URL = 'https://localhost/users/octocat'
 
   page.evaluate((url) => {
     const req = new XMLHttpRequest()

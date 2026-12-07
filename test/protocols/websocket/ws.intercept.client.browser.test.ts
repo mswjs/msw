@@ -12,7 +12,7 @@ test('does not throw on connecting to a non-existing host', async ({
     }),
   )
 
-  const socket = new WebSocket('ws://non-existing-host.com')
+  const socket = new WebSocket('ws://localhost:1')
   await expect(
     new Promise<void>((resolve, reject) => {
       socket.onclose = () => resolve()
@@ -25,7 +25,7 @@ async function expectOutgoingMessage(
   network: Network,
   outgoingMessage: Parameters<WebSocket['send']>[0],
 ): Promise<void> {
-  const service = ws.link('wss://example.com')
+  const service = ws.link('wss://localhost')
   const receivedMessage = Promise.withResolvers<string>()
 
   network.use(
@@ -46,7 +46,7 @@ async function expectOutgoingMessage(
     }),
   )
 
-  const socket = new WebSocket('wss://example.com')
+  const socket = new WebSocket('wss://localhost')
   socket.onopen = () => socket.send(outgoingMessage)
 
   await expect(receivedMessage.promise).resolves.toBe('hello world')

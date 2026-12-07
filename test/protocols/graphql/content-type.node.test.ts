@@ -4,7 +4,7 @@ import { graphql } from 'msw/graphql'
 import { setupServer } from 'msw/node'
 import { createGraphQLClient } from '../../support/graphql'
 
-const api = graphql.link('http://any.host.here/irrelevant')
+const api = graphql.link('http://localhost/irrelevant')
 const server = setupServer()
 
 beforeAll(() => {
@@ -29,7 +29,7 @@ test('responds with the "application/json" content type by default', async () =>
   )
 
   const client = createGraphQLClient({
-    uri: 'http://any.host.here/irrelevant',
+    uri: 'http://localhost/irrelevant',
   })
 
   const result = await client({
@@ -59,7 +59,7 @@ test('responds with the "application/graphql-response+json" content type if the 
   )
 
   const client = createGraphQLClient({
-    uri: 'http://any.host.here/irrelevant',
+    uri: 'http://localhost/irrelevant',
   })
 
   {
@@ -121,7 +121,7 @@ test('respects the "Accept" request header quality', async () => {
   )
 
   const client = createGraphQLClient({
-    uri: 'http://any.host.here/irrelevant',
+    uri: 'http://localhost/irrelevant',
   })
 
   {
@@ -156,7 +156,7 @@ test('responds with the "application/graphql-response+json" in generator respons
   )
 
   const client = createGraphQLClient({
-    uri: 'http://any.host.here/irrelevant',
+    uri: 'http://localhost/irrelevant',
   })
 
   const result = await client({
@@ -197,7 +197,7 @@ test('ignores request "Accept" preferences if an explicit "content-type" is set 
   )
 
   const client = createGraphQLClient({
-    uri: 'http://any.host.here/irrelevant',
+    uri: 'http://localhost/irrelevant',
   })
 
   const result = await client({

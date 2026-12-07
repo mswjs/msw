@@ -2,7 +2,7 @@ import { HttpResponse, http } from 'msw'
 import { setupServer } from 'msw/node'
 
 const server = setupServer(
-  http.get('http://test.mswjs.io', () => {
+  http.get('http://localhost', () => {
     return HttpResponse.json(
       {
         firstName: 'John',
@@ -16,7 +16,7 @@ const server = setupServer(
       },
     )
   }),
-  http.post('https://test.mswjs.io', async ({ request }) => {
+  http.post('https://localhost', async ({ request }) => {
     return HttpResponse.json(await request.json(), {
       status: 403,
       headers: {
@@ -35,7 +35,7 @@ afterAll(() => {
 })
 
 test('returns a mocked response to a GET request using fetch', async () => {
-  const response = await fetch('http://test.mswjs.io')
+  const response = await fetch('http://localhost')
 
   expect(response.status).toEqual(401)
   expect(response.headers.get('content-type')).toEqual('application/json')
@@ -48,7 +48,7 @@ test('returns a mocked response to a GET request using fetch', async () => {
 })
 
 test('returns a mocked response to a POST request using fetch', async () => {
-  const response = await fetch('https://test.mswjs.io', {
+  const response = await fetch('https://localhost', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',

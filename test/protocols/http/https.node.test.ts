@@ -19,11 +19,11 @@ afterAll(() => {
 
 test('intercepts and mocks a request made via "https"', async () => {
   server.use(
-    http.get('https://api.example.com/resource', () => {
+    http.get('https://localhost/resource', () => {
       return HttpResponse.text('Hello, world!')
     }),
   )
-  const request = https.get('https://api.example.com/resource')
+  const request = https.get('https://localhost/resource')
 
   await new Promise<void>((resolve, reject) => {
     request.on('response', (response) => {

@@ -31,7 +31,7 @@ test('returns a combination of mocked and original responses', async () => {
     },
   })
   server.use(
-    http.get('https://test.mswjs.io/user', async () => {
+    http.get('https://localhost/user', async () => {
       const originalResponse = await fetch(
         bypass(httpServer.http.url('/user').href),
       )
@@ -44,7 +44,7 @@ test('returns a combination of mocked and original responses', async () => {
     }),
   )
 
-  const response = await fetch('https://test.mswjs.io/user')
+  const response = await fetch('https://localhost/user')
   const { status } = response
   const body = await response.json()
 
@@ -64,7 +64,7 @@ test('bypasses a mocked request when using "bypass()"', async () => {
     },
   })
   server.use(
-    http.get('https://test.mswjs.io/complex-request', async () => {
+    http.get('https://localhost/complex-request', async () => {
       const originalResponse = await fetch(
         bypass(
           new Request(httpServer.http.url('/user').href, {
@@ -78,12 +78,12 @@ test('bypasses a mocked request when using "bypass()"', async () => {
         mocked: true,
       })
     }),
-    http.post('https://httpbin.org/post', () => {
+    http.post('https://localhost/post', () => {
       return HttpResponse.json({ id: 303 })
     }),
   )
 
-  const response = await fetch('https://test.mswjs.io/complex-request')
+  const response = await fetch('https://localhost/complex-request')
 
   expect(response.status).toBe(200)
   expect(await response.json()).toEqual<ResponseBody>({
@@ -94,8 +94,8 @@ test('bypasses a mocked request when using "bypass()"', async () => {
 
 test('falls into the mocked request when using "fetch" directly', async () => {
   server.use(
-    http.get('https://test.mswjs.io/complex-request', async () => {
-      const originalResponse = await fetch('https://httpbin.org/post', {
+    http.get('https://localhost/complex-request', async () => {
+      const originalResponse = await fetch('https://localhost/post', {
         method: 'POST',
       }).then((response) => response.json())
 
@@ -104,12 +104,12 @@ test('falls into the mocked request when using "fetch" directly', async () => {
         mocked: true,
       })
     }),
-    http.post('https://httpbin.org/post', () => {
+    http.post('https://localhost/post', () => {
       return HttpResponse.json({ id: 303 })
     }),
   )
 
-  const response = await fetch('https://test.mswjs.io/complex-request')
+  const response = await fetch('https://localhost/complex-request')
 
   expect(response.status).toBe(200)
   expect(await response.json()).toEqual<ResponseBody>({

@@ -5,7 +5,7 @@ import {
   type GraphQLResponseResolver,
 } from 'msw/graphql'
 
-const api = graphql.link('https://api.example.com/graphql')
+const api = graphql.link('https://localhost/graphql')
 
 const resolver: GraphQLResponseResolver<any, any> = () => void 0
 

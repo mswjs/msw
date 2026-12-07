@@ -24,7 +24,7 @@ const resolver: ResponseResolver<GraphQLResolverExtras<{ userId: string }>> = ({
 
 function createGetGraphQLRequest(
   body: GraphQLRequestBody<any>,
-  graphqlEndpoint = 'https://example.com',
+  graphqlEndpoint = 'https://localhost',
 ) {
   const requestUrl = new URL(graphqlEndpoint)
   requestUrl.searchParams.set('query', body?.query)
@@ -34,7 +34,7 @@ function createGetGraphQLRequest(
 
 function createPostGraphQLRequest(
   body: GraphQLRequestBody<any>,
-  graphqlEndpoint = 'https://example.com',
+  graphqlEndpoint = 'https://localhost',
 ) {
   return new Request(new URL(graphqlEndpoint), {
     method: 'POST',
@@ -162,7 +162,7 @@ describe('parse', () => {
         match: {
           matches: true,
           params: {
-            '0': 'https://example.com/',
+            '0': 'https://localhost/',
           },
         },
         operationType: 'query',
@@ -191,7 +191,7 @@ describe('parse', () => {
         match: {
           matches: true,
           params: {
-            '0': 'https://example.com/',
+            '0': 'https://localhost/',
           },
         },
         operationType: 'query',
@@ -219,7 +219,7 @@ describe('parse', () => {
         match: {
           matches: true,
           params: {
-            '0': 'https://example.com/',
+            '0': 'https://localhost/',
           },
         },
         operationType: 'query',
@@ -248,7 +248,7 @@ describe('parse', () => {
         match: {
           matches: true,
           params: {
-            '0': 'https://example.com/',
+            '0': 'https://localhost/',
           },
         },
         operationType: 'query',
@@ -278,7 +278,7 @@ describe('parse', () => {
         match: {
           matches: true,
           params: {
-            '0': 'https://example.com/',
+            '0': 'https://localhost/',
           },
         },
         operationType: 'mutation',
@@ -307,7 +307,7 @@ describe('parse', () => {
         match: {
           matches: true,
           params: {
-            '0': 'https://example.com/',
+            '0': 'https://localhost/',
           },
         },
         operationType: 'mutation',
@@ -335,7 +335,7 @@ describe('parse', () => {
         match: {
           matches: true,
           params: {
-            '0': 'https://example.com/',
+            '0': 'https://localhost/',
           },
         },
         operationType: 'mutation',
@@ -364,7 +364,7 @@ describe('parse', () => {
         match: {
           matches: true,
           params: {
-            '0': 'https://example.com/',
+            '0': 'https://localhost/',
           },
         },
         operationType: 'mutation',
@@ -382,7 +382,7 @@ describe('parse', () => {
       const handler = new GraphQLHandler(
         OperationTypeNode.QUERY,
         'GetUser',
-        'https://mswjs.com/graphql',
+        'https://localhost/graphql',
         resolver,
       )
 
@@ -395,7 +395,7 @@ describe('parse', () => {
                 userId: 'abc-123',
               },
             },
-            'https://mswjs.com/graphql',
+            'https://localhost/graphql',
           ),
         }),
       ).resolves.toEqual({
@@ -421,7 +421,7 @@ describe('parse', () => {
                 userId: 'abc-123',
               },
             },
-            'https://mswjs.com/graphql',
+            'https://localhost/graphql',
           ),
         }),
       ).resolves.toEqual({
@@ -443,7 +443,7 @@ describe('parse', () => {
       const handler = new GraphQLHandler(
         OperationTypeNode.QUERY,
         'GetUser',
-        'https://mswjs.com/graphql',
+        'https://localhost/graphql',
         resolver,
       )
 
@@ -456,7 +456,7 @@ describe('parse', () => {
                 userId: 'abc-123',
               },
             },
-            'https://example.com/graphql',
+            'https://other.localhost/graphql',
           ),
         }),
       ).resolves.toEqual({
@@ -476,7 +476,7 @@ describe('parse', () => {
                 userId: 'abc-123',
               },
             },
-            'https://example.com/graphql',
+            'https://other.localhost/graphql',
           ),
         }),
       ).resolves.toEqual({
@@ -492,7 +492,7 @@ describe('parse', () => {
       const handler = new GraphQLHandler(
         OperationTypeNode.QUERY,
         'GetUser',
-        'https://mswjs.com/graphql',
+        'https://localhost/graphql',
         resolver,
       )
 
@@ -505,7 +505,7 @@ describe('parse', () => {
                 userId: 'abc-123',
               },
             },
-            'https://mswjs.com/some/other/endpoint',
+            'https://localhost/some/other/endpoint',
           ),
         }),
       ).resolves.toEqual({
@@ -525,7 +525,7 @@ describe('parse', () => {
                 userId: 'abc-123',
               },
             },
-            'https://mswjs.com/some/other/endpoint',
+            'https://localhost/some/other/endpoint',
           ),
         }),
       ).resolves.toEqual({
@@ -627,14 +627,14 @@ describe('predicate', () => {
     const handler = new GraphQLHandler(
       OperationTypeNode.QUERY,
       'GetUser',
-      'https://api.github.com/graphql',
+      'https://localhost/graphql',
       resolver,
     )
     const request = createPostGraphQLRequest(
       {
         query: GET_USER,
       },
-      'https://api.github.com/graphql',
+      'https://localhost/graphql',
     )
     const alienRequest = createPostGraphQLRequest({
       query: GET_USER,
@@ -739,14 +739,14 @@ describe('test', () => {
     const handler = new GraphQLHandler(
       OperationTypeNode.QUERY,
       'GetUser',
-      'https://api.github.com/graphql',
+      'https://localhost/graphql',
       resolver,
     )
     const request = createPostGraphQLRequest(
       {
         query: GET_USER,
       },
-      'https://api.github.com/graphql',
+      'https://localhost/graphql',
     )
     const alienRequest = createPostGraphQLRequest({
       query: GET_USER,
@@ -780,7 +780,7 @@ describe('run', () => {
       match: {
         matches: true,
         params: {
-          '0': 'https://example.com/',
+          '0': 'https://localhost/',
         },
       },
       operationType: 'query',
@@ -791,7 +791,7 @@ describe('run', () => {
       },
     })
     expect(result!.request.method).toBe('POST')
-    expect(result!.request.url).toBe('https://example.com/')
+    expect(result!.request.url).toBe('https://localhost/')
     await expect(result!.request.json()).resolves.toEqual({
       query: GET_USER,
       variables: { userId: 'abc-123' },

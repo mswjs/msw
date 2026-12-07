@@ -4,7 +4,7 @@ import { HttpResponse, http } from 'msw'
 import { HttpNetworkFrame } from 'msw/experimental'
 
 const server = setupServer(
-  http.get('https://test.mswjs.io/user', () => {
+  http.get('https://localhost/user', () => {
     return HttpResponse.json({ firstName: 'John' })
   }),
 )
@@ -33,13 +33,13 @@ afterAll(() => {
 })
 
 test('handles exceptions in "onUnhandledFrame" callback as 500 responses', async () => {
-  const response = await fetch('https://example.com')
+  const response = await fetch('https://localhost')
 
   expect(response.status).toBe(500)
   expect(response.statusText).toBe('Unhandled Exception')
   expect(await response.json()).toEqual({
     name: 'Error',
-    message: 'Custom error for GET https://example.com/',
+    message: 'Custom error for GET https://localhost/',
     stack: expect.any(String),
   })
 })

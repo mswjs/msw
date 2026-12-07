@@ -7,7 +7,7 @@ test('returns RegExp as-is', () => {
 })
 
 test('returns a clean absolute URL as-is', () => {
-  const path = 'https://test.mswjs.io/path'
+  const path = 'https://localhost/path'
   expect(normalizePath(path)).toEqual(path)
 })
 
@@ -18,20 +18,20 @@ test('returns a relative URL as-is given a string path', () => {
 
 test('rebases a relative URL against a custom base URL', () => {
   const path = '/relative/url'
-  expect(normalizePath(path, 'https://test.mswjs.io')).toEqual(
-    'https://test.mswjs.io/relative/url',
+  expect(normalizePath(path, 'https://localhost')).toEqual(
+    'https://localhost/relative/url',
   )
 })
 
 test('removes query parameters and hashes from an absolute URL', () => {
-  expect(normalizePath('https://test.mswjs.io/user?query=123')).toEqual(
-    'https://test.mswjs.io/user',
+  expect(normalizePath('https://localhost/user?query=123')).toEqual(
+    'https://localhost/user',
   )
-  expect(normalizePath('https://test.mswjs.io/user#some')).toEqual(
-    'https://test.mswjs.io/user',
+  expect(normalizePath('https://localhost/user#some')).toEqual(
+    'https://localhost/user',
   )
-  expect(normalizePath('https://test.mswjs.io/user?query=123#some')).toEqual(
-    'https://test.mswjs.io/user',
+  expect(normalizePath('https://localhost/user?query=123#some')).toEqual(
+    'https://localhost/user',
   )
 })
 

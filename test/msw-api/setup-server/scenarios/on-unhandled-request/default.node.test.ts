@@ -1,9 +1,10 @@
 // @vitest-environment node
+import { createTestHttpServer } from '@epic-web/test-server/http'
 import { setupServer } from 'msw/node'
 import { HttpResponse, http } from 'msw'
 
 const server = setupServer(
-  http.get('https://test.mswjs.io/user', () => {
+  http.get('https://localhost/user', () => {
     return HttpResponse.json({ firstName: 'John' })
   }),
 )
@@ -24,7 +25,10 @@ afterAll(() => {
 })
 
 test('warns on unhandled requests by default', async () => {
-  const response = await fetch('https://test.mswjs.io')
+  await using httpServer = await createTestHttpServer()
+  const url = httpServer.http.url('/resource')
+
+  const response = await fetch(url)
 
   // Request should be performed as-is
   expect(response).toHaveProperty('status', 404)
@@ -33,7 +37,7 @@ test('warns on unhandled requests by default', async () => {
   expect(console.warn).toBeCalledWith(`\
 [MSW] Warning: intercepted a request without a matching request handler:
 
-  • GET https://test.mswjs.io/
+  • GET ${url.href}
 
 If you still wish to intercept this unhandled request, please create a request handler for it.
 Read more: https://mswjs.io/docs/http/intercepting-requests`)

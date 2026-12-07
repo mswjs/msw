@@ -34,14 +34,14 @@ test('captures the headers of the intercepted request', async ({
   fetch,
 }) => {
   network.use(
-    http.get('https://example.com/resource', ({ request }) => {
+    http.get('https://localhost/resource', ({ request }) => {
       return HttpResponse.json({
         'x-custom-header': request.headers.get('x-custom-header'),
       })
     }),
   )
 
-  const response = await fetch('https://example.com/resource', {
+  const response = await fetch('https://localhost/resource', {
     headers: { 'x-custom-header': 'yes' },
   })
 
@@ -56,7 +56,7 @@ test('receives all headers from the request header with multiple values', async 
   fetch,
 }) => {
   network.use(
-    http.post('https://test.mswjs.io', ({ request }) => {
+    http.post('https://localhost', ({ request }) => {
       return HttpResponse.json({
         'x-header': request.headers.get('x-header'),
       })
@@ -66,7 +66,7 @@ test('receives all headers from the request header with multiple values', async 
   const headers = new Headers({ 'x-header': 'application/json' })
   headers.append('x-header', 'application/hal+json')
 
-  const response = await fetch('https://test.mswjs.io', {
+  const response = await fetch('https://localhost', {
     method: 'POST',
     headers: Object.fromEntries(headers.entries()),
   })

@@ -8,7 +8,7 @@ type RequestParams = {
 
 const handlers = [
   http.get<RequestParams>(
-    'https://api.github.com/users/:username/messages/:messageId',
+    'https://localhost/users/:username/messages/:messageId',
     ({ params }) => {
       const { username, messageId } = params
 
@@ -24,7 +24,7 @@ const test = defineTestNetwork({ handlers })
 
 test('parses request URL parameters', async ({ fetch }) => {
   const response = await fetch(
-    'https://api.github.com/users/octocat/messages/abc-123',
+    'https://localhost/users/octocat/messages/abc-123',
   )
   const status = response.status()
   const body = await response.json()

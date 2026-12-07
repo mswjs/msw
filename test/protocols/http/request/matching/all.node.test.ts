@@ -49,7 +49,7 @@ test('matches all requests given no custom path', async () => {
         [
           httpServer.http.url('/').href,
           httpServer.http.url('/foo').href,
-          'https://example.com',
+          'https://localhost',
         ].map((url) => {
           return fetch(url, { method }).then((response) => {
             return { method, response }

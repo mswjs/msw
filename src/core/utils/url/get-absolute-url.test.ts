@@ -26,14 +26,14 @@ test('supports relative URLs starting with search parameters', () => {
 })
 
 test('resolves a relative URL against a custom base URL', () => {
-  expect(getAbsoluteUrl('/user', 'https://api.github.com')).toBe(
-    'https://api.github.com/user',
+  expect(getAbsoluteUrl('/user', 'https://localhost')).toBe(
+    'https://localhost/user',
   )
 })
 
 test('returns a given absolute URL as-is', () => {
-  expect(getAbsoluteUrl('https://api.mswjs.io/users')).toBe(
-    'https://api.mswjs.io/users',
+  expect(getAbsoluteUrl('https://localhost/users')).toBe(
+    'https://localhost/users',
   )
 })
 

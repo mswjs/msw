@@ -5,7 +5,7 @@ import { http, HttpResponse } from 'msw'
 import { setupWorker } from 'msw/browser'
 
 const worker = setupWorker(
-  http.get('https://example.com/resource', () => {
+  http.get('https://localhost/resource', () => {
     return HttpResponse.json({ mocked: true })
   }),
 )
@@ -32,7 +32,7 @@ test('keeps the mocking enabled after hard-reload of the page', async ({
 
   await waitForMswActivation()
 
-  const response = await fetch('https://example.com/resource')
+  const response = await fetch('https://localhost/resource')
   const body = await response.json()
 
   // Still intercepts and mocks responses after a hard-reload.

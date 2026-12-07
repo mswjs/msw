@@ -2,8 +2,8 @@
 import { toPublicUrl } from './to-public-url'
 
 test('returns an absolute request URL without search params', () => {
-  expect(toPublicUrl(new URL('https://test.mswjs.io/path'))).toBe(
-    'https://test.mswjs.io/path',
+  expect(toPublicUrl(new URL('https://localhost/path'))).toBe(
+    'https://localhost/path',
   )
 
   expect(toPublicUrl(new URL('http://localhost/path'))).toBe('/path')

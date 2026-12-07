@@ -2,7 +2,7 @@ import { HttpResponse } from 'msw'
 import { graphql } from 'msw/graphql'
 import { TypedDocumentNode } from '@graphql-typed-document-node/core'
 
-const api = graphql.link('https://api.example.com/graphql')
+const api = graphql.link('https://localhost/graphql')
 
 const GetUserQuery = {} as TypedDocumentNode<
   {

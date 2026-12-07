@@ -213,7 +213,7 @@ import { network } from 'virtual:msw'
 import { http, HttpResponse } from 'msw/http'
 
 network.configure({
-  handlers: [http.get('http://msw.test/resource', () => HttpResponse.text('mocked'))],
+  handlers: [http.get('http://localhost/resource', () => HttpResponse.text('mocked'))],
 })
 await network.enable()
 
@@ -283,7 +283,7 @@ export { network }
   await expect.poll(() => integration.network.readyState).toBe(1)
   expect(nodeHttp.ClientRequest).not.toBe(originalClientRequest)
 
-  const updatedResponse = await fetch('http://msw.test/resource')
+  const updatedResponse = await fetch('http://localhost/resource')
 
   await expect(updatedResponse.text()).resolves.toBe('mocked')
   await integration.network.disable()
@@ -311,7 +311,7 @@ export { network }
   expect(integration.network.readyState).toBe(0)
   expect(error).not.toHaveBeenCalled()
 
-  const response = await fetch('http://msw.test/resource')
+  const response = await fetch('http://localhost/resource')
 
   await expect(response.text()).resolves.toBe('mocked')
 })
@@ -322,7 +322,7 @@ test('replays server setup and retires replaced networks during reloads', async 
     'entry.js': `
 import { network } from 'virtual:msw'
 import { http, HttpResponse } from 'msw/http'
-network.configure({ handlers: [http.get('http://msw.test/resource', () => HttpResponse.text('mocked'))] })
+network.configure({ handlers: [http.get('http://localhost/resource', () => HttpResponse.text('mocked'))] })
 await network.enable()
 export { network }
 `,
@@ -381,7 +381,7 @@ export { network }
   await original.network.enable()
   expect(original.network.readyState).toBe(0)
   expect(replacement.network.readyState).toBe(1)
-  const response = await fetch('http://msw.test/resource')
+  const response = await fetch('http://localhost/resource')
 
   await expect(response.text()).resolves.toBe('mocked')
 })
@@ -393,7 +393,7 @@ import { network } from 'virtual:msw'
 import { http, HttpResponse } from 'msw/http'
 
 network.configure({
-  handlers: [http.get('http://msw.test/resource', () => HttpResponse.text('mocked'))],
+  handlers: [http.get('http://localhost/resource', () => HttpResponse.text('mocked'))],
 })
 
 export { network }
@@ -432,7 +432,7 @@ export { network }
       await integration.network.disable()
     },
   }
-  const response = await fetch('http://msw.test/resource')
+  const response = await fetch('http://localhost/resource')
 
   await expect(response.text()).resolves.toBe('mocked')
 })
@@ -575,7 +575,7 @@ assert.equal(network.readyState, 0)
 assert.equal(globalThis.fetch, originalFetch)
 
 await network.enable()
-const response = await fetch('http://msw.test/resource')
+const response = await fetch('http://localhost/resource')
 console.log(await response.text())
 await network.disable()
 assert.equal(globalThis.fetch, originalFetch)
@@ -585,7 +585,7 @@ import { network } from 'virtual:msw'
 import { http, HttpResponse } from 'msw/http'
 
 network.configure({
-  handlers: [http.get('http://msw.test/resource', () => HttpResponse.text('mocked'))],
+  handlers: [http.get('http://localhost/resource', () => HttpResponse.text('mocked'))],
 })
 
 export { network }
@@ -752,7 +752,7 @@ test('serves the worker at the root for a relative development base', async () =
 test('serves only the worker in worker-only mode with an absolute base URL', async () => {
   const server = await createServer({
     configFile: false,
-    base: 'https://cdn.example.com/app/',
+    base: 'https://localhost/app/',
     root: fsMock.resolve('.'),
     publicDir: 'static',
     logLevel: 'silent',

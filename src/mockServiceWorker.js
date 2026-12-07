@@ -154,6 +154,21 @@ addEventListener('message', function (event) {
 })
 
 addEventListener('fetch', function (event) {
+  // Bypass top-level navigations that no page has initiated (e.g. opening
+  // a new tab). Nothing ties such requests to any of the clients so they must
+  // never be resolved against the request handlers of an unrelated client.
+  if (
+    event.request.mode === 'navigate' &&
+    event.request.destination === 'document' &&
+    // Safari: "clientId" is empty on every navigation.
+    // Chrome: "clientId" is an empty string for navigations in a new tab.
+    // In an existing tab, it points to the document being navigated away from.
+    event.clientId === '' &&
+    event.request.referrer === ''
+  ) {
+    return
+  }
+
   // Opening the DevTools triggers the "only-if-cached" request
   // that cannot be handled by the worker. Bypass such requests.
   if (
@@ -362,6 +377,13 @@ async function handleRequest(event) {
  * @returns {Promise<Client | undefined>}
  */
 async function resolveMainClient(event) {
+  // Navigations without a client (e.g. opening a link in a new tab, loading
+  // an iframe, or any navigation in Safari) have to be traced back to the client
+  // that has initiated them, never to the first available client.
+  if (event.request.mode === 'navigate' && event.clientId === '') {
+    return resolveNavigationClient(event)
+  }
+
   const client = await self.clients.get(event.clientId)
 
   if (activeClientIds.has(event.clientId)) {
@@ -386,6 +408,72 @@ async function resolveMainClient(event) {
       // set of clients that have registered the worker.
       return activeClientIds.has(client.id)
     })
+}
+
+/**
+ * Resolve the client that has initiated the given navigation.
+ * Returns the client only if it is the single possible initiator.
+ * @param {FetchEvent} event
+ * @returns {Promise<Client | undefined>}
+ */
+async function resolveNavigationClient(event) {
+  const referrer = event.request.referrer
+
+  // Navigations initiated by other origins have no client to resolve them.
+  if (referrer === '' || new URL(referrer).origin !== self.location.origin) {
+    return undefined
+  }
+
+  const allClients = await self.clients.matchAll({
+    type: 'window',
+    includeUncontrolled: true,
+  })
+
+  const topLevelClients = allClients.filter((client) => {
+    return client.frameType === 'top-level'
+  })
+
+  // The referrer policy can trim the referrer down to the origin.
+  // Such a referrer does not tell the client at the root URL from any other.
+  const isOriginReferrer = referrer === `${self.location.origin}/`
+
+  const referrerClients = isOriginReferrer
+    ? []
+    : topLevelClients.filter((client) => {
+        return getClientUrl(client) === referrer
+      })
+
+  // The referrer cannot always be matched against the client
+  // (e.g. the client has changed its URL via the History API).
+  // In that case, any of the clients could have initiated the navigation.
+  const initiatorClients =
+    referrerClients.length > 0 ? referrerClients : topLevelClients
+
+  // Never guess the initiator among multiple clients.
+  // Bypass the navigation instead.
+  if (initiatorClients.length !== 1) {
+    return undefined
+  }
+
+  const [initiatorClient] = initiatorClients
+
+  if (activeClientIds.has(initiatorClient.id)) {
+    return initiatorClient
+  }
+
+  return undefined
+}
+
+/**
+ * Get the client URL as it would be sent in the request referrer.
+ * @param {Client} client
+ * @returns {string}
+ */
+function getClientUrl(client) {
+  const url = new URL(client.url)
+  url.hash = ''
+
+  return url.href
 }
 
 /**

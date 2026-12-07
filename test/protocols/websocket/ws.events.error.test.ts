@@ -43,7 +43,7 @@ test('emits "websocket:error" when connecting to a non-existing server', async (
   const errorListener = vi.fn<(event: WebSocketErrorEvent) => void>()
   network.events.on('websocket:error', errorListener)
 
-  const serverUrl = 'ws://non-existing-websocket-address.com'
+  const serverUrl = 'ws://127.0.0.1:1'
   const service = ws.link(serverUrl)
   network.use(
     service.addEventListener('connection', ({ server }) => {

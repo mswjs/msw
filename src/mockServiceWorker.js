@@ -154,6 +154,21 @@ addEventListener('message', function (event) {
 })
 
 addEventListener('fetch', function (event) {
+  // Bypass top-level navigations that no page has initiated (e.g. opening
+  // a new tab). Nothing ties such requests to any of the clients so they must
+  // never be resolved against the request handlers of an unrelated client.
+  if (
+    event.request.mode === 'navigate' &&
+    event.request.destination === 'document' &&
+    // Safari: sets "clientId" on every navigation.
+    // Chrome: "clientId" is an empty string for navigations in a new tab.
+    // In an existing tab, it points to the document being navigated away from.
+    event.clientId === '' &&
+    event.request.referrer === ''
+  ) {
+    return
+  }
+
   // Opening the DevTools triggers the "only-if-cached" request
   // that cannot be handled by the worker. Bypass such requests.
   if (

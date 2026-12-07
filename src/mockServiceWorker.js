@@ -433,9 +433,15 @@ async function resolveNavigationClient(event) {
     return client.frameType === 'top-level'
   })
 
-  const referrerClients = topLevelClients.filter((client) => {
-    return getClientUrl(client) === referrer
-  })
+  // The referrer policy can trim the referrer down to the origin.
+  // Such a referrer does not tell the client at the root URL from any other.
+  const isOriginReferrer = referrer === `${self.location.origin}/`
+
+  const referrerClients = isOriginReferrer
+    ? []
+    : topLevelClients.filter((client) => {
+        return getClientUrl(client) === referrer
+      })
 
   // The referrer cannot always be matched against the client
   // (e.g. the client has changed its URL via the History API).

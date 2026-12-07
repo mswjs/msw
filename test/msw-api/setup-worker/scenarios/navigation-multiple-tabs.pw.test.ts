@@ -194,3 +194,74 @@ test('loads an iframe while another tab is unresponsive', async ({
     'Frame content',
   )
 })
+
+test('navigates in a tab opened from a link with an origin-only referrer while another tab is unresponsive', async ({
+  loadExample,
+  page,
+  context,
+  makeUrl,
+}) => {
+  const { compilation } = await loadExample(example)
+  await page.waitForFunction(() => window.msw != null)
+
+  const originUrl = makeUrl('/')
+  await context.route(originUrl, async (route) => {
+    const response = await context.request.get(compilation.previewUrl)
+    await route.fulfill({ response })
+  })
+  const secondPage = await context.newPage()
+  await secondPage.goto(originUrl)
+  await secondPage.waitForFunction(() => window.msw != null)
+
+  await secondPage.evaluate(() => {
+    setTimeout(() => {
+      const blockedUntil = Date.now() + 60_000
+
+      while (Date.now() < blockedUntil) {
+        continue
+      }
+    }, 0)
+  })
+
+  await page.evaluate((url) => {
+    const link = document.createElement('a')
+    link.setAttribute('href', url)
+    link.setAttribute('target', '_blank')
+    link.setAttribute('referrerpolicy', 'origin')
+    link.textContent = 'Open in a new tab'
+    document.body.append(link)
+  }, compilation.previewUrl)
+
+  const openedPagePromise = context.waitForEvent('page')
+  await page.getByRole('link', { name: 'Open in a new tab' }).click()
+  const openedPage = await openedPagePromise
+
+  await expect(openedPage).toHaveURL(compilation.previewUrl)
+})
+
+test('mocks a navigation in a tab opened from a link', async ({
+  loadExample,
+  page,
+  context,
+}) => {
+  const { compilation } = await loadExample(example)
+  await page.waitForFunction(() => window.msw != null)
+
+  const resourceUrl = new URL('./resource', compilation.previewUrl).href
+  await page.evaluate((url) => {
+    const link = document.createElement('a')
+    link.setAttribute('href', url)
+    link.setAttribute('target', '_blank')
+    link.textContent = 'Open in a new tab'
+    document.body.append(link)
+  }, resourceUrl)
+
+  const openedPagePromise = context.waitForEvent('page')
+  await page.getByRole('link', { name: 'Open in a new tab' }).click()
+  const openedPage = await openedPagePromise
+
+  await expect(openedPage).toHaveURL(resourceUrl)
+  await expect(openedPage.locator('body')).toHaveText(
+    JSON.stringify({ mocked: true }),
+  )
+})

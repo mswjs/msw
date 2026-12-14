@@ -4,7 +4,7 @@ import { graphql } from 'msw/graphql'
 import { setupServer } from 'msw/node'
 import { createGraphQLClient, gql } from '../../support/graphql'
 
-const api = graphql.link('http://localhost:3000/graphql')
+const api = graphql.link('http://localhost/graphql')
 const server = setupServer()
 
 beforeAll(() => {
@@ -34,7 +34,7 @@ test('matches requests when the predicate function returns true', async () => {
   )
 
   const client = createGraphQLClient({
-    uri: 'http://localhost:3000/graphql',
+    uri: 'http://localhost/graphql',
   })
 
   const result = await client({
@@ -64,7 +64,7 @@ test('does not match requests when the predicate function returns false', async 
   )
 
   const client = createGraphQLClient({
-    uri: 'http://localhost:3000/graphql',
+    uri: 'http://localhost/graphql',
   })
 
   const requestError = await client({

@@ -145,7 +145,7 @@ export interface WorkerChannelOptions {
 
 export class WorkerChannel extends Emitter<WorkerChannelEventMap> {
   #getWorker: WorkerChannelOptions['getWorker']
-  #controller: AbortController
+  #controller?: AbortController
 
   constructor(options: WorkerChannelOptions) {
     super()
@@ -156,6 +156,17 @@ export class WorkerChannel extends Emitter<WorkerChannelEventMap> {
     )
 
     this.#getWorker = options.getWorker
+  }
+
+  /**
+   * Start listening to the messages from the Service Worker.
+   * Calling this on an already open channel does nothing.
+   */
+  public open(): void {
+    if (this.#controller != null) {
+      return
+    }
+
     this.#controller = new AbortController()
 
     navigator.serviceWorker.addEventListener(
@@ -197,7 +208,7 @@ export class WorkerChannel extends Emitter<WorkerChannelEventMap> {
    * and all emitter subscriptions. The channel is not usable afterwards.
    */
   public terminate(): void {
-    this.#controller.abort()
+    this.#controller?.abort()
     this.removeAllListeners()
   }
 }

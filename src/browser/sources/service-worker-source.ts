@@ -117,6 +117,7 @@ export class ServiceWorkerSource extends NetworkSource<ServiceWorkerHttpNetworkF
     context?: NetworkFrameResolutionContext,
   ): Promise<ServiceWorkerRegistration> {
     this.#context = context
+    this.#channel.open()
     this.#channel.removeAllListeners()
     this.#frames.clear()
 

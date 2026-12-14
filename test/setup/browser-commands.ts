@@ -83,13 +83,20 @@ function countConstructor(
   const fieldCount = meta.node_fields.length
   const typeFieldIndex = meta.node_fields.indexOf('type')
   const nameFieldIndex = meta.node_fields.indexOf('name')
-  const objectTypeIndex = meta.node_types[0].indexOf('object')
+  /**
+   * @note DOM objects (e.g. `MessageEvent`) are reported as "native" nodes
+   * since their JavaScript wrappers are merged with the native counterparts.
+   */
+  const countedTypeIndexes = [
+    meta.node_types[0].indexOf('object'),
+    meta.node_types[0].indexOf('native'),
+  ]
   let count = 0
 
   for (let nodeIndex = 0; nodeIndex < nodeCount; nodeIndex++) {
     const base = nodeIndex * fieldCount
 
-    if (snapshot.nodes[base + typeFieldIndex] !== objectTypeIndex) {
+    if (!countedTypeIndexes.includes(snapshot.nodes[base + typeFieldIndex])) {
       continue
     }
 

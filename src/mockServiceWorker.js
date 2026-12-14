@@ -437,10 +437,16 @@ async function resolveNavigationClient(event) {
   // Such a referrer does not tell the client at the root URL from any other.
   const isOriginReferrer = referrer === `${self.location.origin}/`
 
+  // A nested client (e.g. a page in an iframe) can only be
+  // the initiator if it has enabled mocking itself.
   const referrerClients = isOriginReferrer
     ? []
-    : topLevelClients.filter((client) => {
-        return getClientUrl(client) === referrer
+    : allClients.filter((client) => {
+        return (
+          (client.frameType === 'top-level' ||
+            activeClientIds.has(client.id)) &&
+          getClientUrl(client) === referrer
+        )
       })
 
   // The referrer cannot always be matched against the client

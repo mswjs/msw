@@ -217,6 +217,11 @@ Mock Service Worker is trusted by hundreds of thousands of engineers around the 
 <table>
   <tr>
     <td align="center">
+      <a href="https://neon.com/" target="_blank">
+        <img src="media/sponsors/neon.svg" alt="Neon" height="64" />
+      </a>
+    </td>
+    <td align="center">
       <a href="https://www.replay.io/" target="_blank">
         <img src="media/sponsors/replay.svg" alt="Replay" height="64" />
       </a>

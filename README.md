@@ -182,9 +182,7 @@ Mock Service Worker is trusted by hundreds of thousands of engineers around the 
 
 ### Golden sponsors
 
-> Become our _golden sponsor_ and get featured right here, enjoying other perks like issue prioritization and a personal consulting session with us.
->
-> **Learn more on our [GitHub Sponsors profile](https://github.com/sponsors/mswjs)**.
+> Become our [_golden sponsor_](https://github.com/sponsors/mswjs) and get featured right here, enjoying other perks like issue prioritization and a personal consulting session with us.
 
 <br />
 
@@ -208,14 +206,17 @@ Mock Service Worker is trusted by hundreds of thousands of engineers around the 
 
 ### Silver sponsors
 
-> Become our _silver sponsor_ and get your profile image and link featured right here.
->
-> **Learn more on our [GitHub Sponsors profile](https://github.com/sponsors/mswjs)**.
+> Become our [_silver sponsor_](https://github.com/sponsors/mswjs) and get your profile image and link featured right here.
 
 <br />
 
 <table>
   <tr>
+    <td align="center">
+      <a href="https://neon.com/" target="_blank">
+        <img src="media/sponsors/neon.svg" alt="Neon" height="64" />
+      </a>
+    </td>
     <td align="center">
       <a href="https://www.replay.io/" target="_blank">
         <img src="media/sponsors/replay.svg" alt="Replay" height="64" />
@@ -251,9 +252,7 @@ Mock Service Worker is trusted by hundreds of thousands of engineers around the 
 
 ### Bronze sponsors
 
-> Become our _bronze sponsor_ and get your profile image and link featured in this section.
->
-> **Learn more on our [GitHub Sponsors profile](https://github.com/sponsors/mswjs)**.
+> Become our [_bronze sponsor_](https://github.com/sponsors/mswjs) and get your profile image and link featured in this section.
 
 <br />
 

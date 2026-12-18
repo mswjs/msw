@@ -84,8 +84,15 @@ export class WebSocketClientManager<Message = WebSocketData> {
   }
 
   private async removeRuntimeClients(): Promise<void> {
-    await this.store.deleteMany(Array.from(this.runtimeClients.keys()))
-    this.runtimeClients.clear()
+    await this.removeClients(Array.from(this.runtimeClients.keys()))
+  }
+
+  private async removeClients(clientIds: Array<string>): Promise<void> {
+    for (const clientId of clientIds) {
+      this.runtimeClients.delete(clientId)
+    }
+
+    await this.store.deleteMany(clientIds)
     await this.flushDatabaseToMemory()
     this.notifyOthersAboutDatabaseUpdate()
   }
@@ -125,6 +132,19 @@ export class WebSocketClientManager<Message = WebSocketData> {
     // and extraneous runtime clients when synchronizing clients storage.
     this.runtimeClients.set(client.id, client)
 
+    const abortController = new AbortController()
+
+    // Once closed, this connection cannot be operated on.
+    // This must include the extraneous runtimes as well.
+    client.addEventListener(
+      'close',
+      async () => {
+        abortController.abort()
+        await this.removeClients([client.id])
+      },
+      { once: true },
+    )
+
     // Add the new client to the storage.
     await this.addClient(client)
 
@@ -158,16 +178,8 @@ export class WebSocketClientManager<Message = WebSocketData> {
       }
     }
 
-    const abortController = new AbortController()
-
     this.channel.addEventListener('message', handleExtraneousMessage, {
       signal: abortController.signal,
-    })
-
-    // Once closed, this connection cannot be operated on.
-    // This must include the extraneous runtimes as well.
-    client.addEventListener('close', () => abortController.abort(), {
-      once: true,
     })
   }
 }

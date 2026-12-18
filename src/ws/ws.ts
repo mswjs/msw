@@ -1,11 +1,12 @@
 import { invariant } from 'outvariant'
 import type { EventMap } from 'rettime'
-import type {
-  WebSocketData,
-  WebSocketExtension,
-  WebSocketExtensionMessage,
-  WebSocketExtensionApi,
-  WebSocketClientHandle,
+import {
+  WebSocketClientConnection,
+  type WebSocketData,
+  type WebSocketExtension,
+  type WebSocketExtensionMessage,
+  type WebSocketExtensionApi,
+  type WebSocketClientHandle,
 } from '@mswjs/interceptors/WebSocket'
 import {
   WebSocketHandler,
@@ -207,6 +208,10 @@ function createWebSocketLinkHandler<
       // When that happens, store that connection in the
       // set of all connections for reference.
       webSocketHandler[kEmitter].on('connection', async ({ client }) => {
+        if (isClosedClient(client)) {
+          return
+        }
+
         await clientManager.addConnection(client)
       })
 
@@ -238,6 +243,17 @@ function createWebSocketLinkHandler<
       })
     },
   }
+}
+
+function isClosedClient(client: WebSocketClientHandle<unknown>): boolean {
+  if (client instanceof WebSocketClientConnection) {
+    return (
+      client.socket.readyState === client.socket.CLOSING ||
+      client.socket.readyState === client.socket.CLOSED
+    )
+  }
+
+  return false
 }
 
 interface WebSocketNamespace {

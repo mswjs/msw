@@ -1,7 +1,8 @@
-import type {
-  WebSocketData,
-  WebSocketClientHandle,
-  WebSocketClientEventMap,
+import {
+  WebSocketClientConnection,
+  type WebSocketData,
+  type WebSocketClientHandle,
+  type WebSocketClientEventMap,
 } from '@mswjs/interceptors/WebSocket'
 import type { WebSocketClientStore } from './websocket-client-store'
 import { WebSocketMemoryClientStore } from './websocket-memory-client-store'
@@ -84,10 +85,18 @@ export class WebSocketClientManager<Message = WebSocketData> {
   }
 
   private async removeRuntimeClients(): Promise<void> {
-    await this.store.deleteMany(Array.from(this.runtimeClients.keys()))
-    this.runtimeClients.clear()
-    await this.flushDatabaseToMemory()
+    await this.removeClients(Array.from(this.runtimeClients.keys()))
+  }
+
+  private async removeClients(clientIds: Array<string>): Promise<void> {
+    await this.store.deleteMany(clientIds)
+
+    for (const clientId of clientIds) {
+      this.runtimeClients.delete(clientId)
+    }
+
     this.notifyOthersAboutDatabaseUpdate()
+    await this.flushDatabaseToMemory()
   }
 
   /**
@@ -105,7 +114,9 @@ export class WebSocketClientManager<Message = WebSocketData> {
     this.channel.postMessage({ type: 'db:update' })
   }
 
-  private async addClient(client: WebSocketClientHandle): Promise<void> {
+  private async addClient(
+    client: WebSocketClientHandle<Message>,
+  ): Promise<void> {
     await this.store.add(client)
     // Sync the in-memory clients in this runtime with the
     // updated database. This pulls in all the stored clients.
@@ -119,11 +130,28 @@ export class WebSocketClientManager<Message = WebSocketData> {
    * connection object because `addConnection()` is called only
    * for the opened connections in the same runtime.
    */
-  public async addConnection(client: WebSocketClientHandle): Promise<void> {
+  public async addConnection(
+    client: WebSocketClientHandle<Message>,
+  ): Promise<void> {
     // Store this client in the map of clients created in this runtime.
     // This way, the manager can distinguish between this runtime clients
     // and extraneous runtime clients when synchronizing clients storage.
     this.runtimeClients.set(client.id, client)
+
+    const abortController = new AbortController()
+
+    // Once closed, this connection cannot be operated on.
+    // This must include the extraneous runtimes as well.
+    const handleClose = async () => {
+      abortController.abort()
+      await this.removeClients([client.id])
+    }
+
+    if (client instanceof WebSocketClientConnection) {
+      client.socket.addEventListener('close', handleClose, { once: true })
+    } else {
+      client.addEventListener('close', handleClose, { once: true })
+    }
 
     // Add the new client to the storage.
     await this.addClient(client)
@@ -158,16 +186,8 @@ export class WebSocketClientManager<Message = WebSocketData> {
       }
     }
 
-    const abortController = new AbortController()
-
     this.channel.addEventListener('message', handleExtraneousMessage, {
       signal: abortController.signal,
-    })
-
-    // Once closed, this connection cannot be operated on.
-    // This must include the extraneous runtimes as well.
-    client.addEventListener('close', () => abortController.abort(), {
-      once: true,
     })
   }
 }

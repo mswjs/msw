@@ -127,9 +127,9 @@ test('removes the extraneous message listener when the connection closes', async
      * the connection from transport. Creating a mock transport
      * is difficult because it relies on the `WebSocketOverride` class.
      * All we care here is that closing the connection triggers
-     * the transport closure, which it always does.
+     * the socket closure, which it always does.
      */
-    transport.dispatchEvent(new Event('close'))
+    socket.dispatchEvent(new Event('close'))
   })
   vi.spyOn(connection, 'send')
 

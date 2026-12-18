@@ -6,7 +6,7 @@ export interface SerializedWebSocketClient {
 }
 
 export abstract class WebSocketClientStore {
-  public abstract add(client: WebSocketClientHandle): Promise<void>
+  public abstract add(client: WebSocketClientHandle<unknown>): Promise<void>
 
   public abstract getAll(): Promise<Array<SerializedWebSocketClient>>
 

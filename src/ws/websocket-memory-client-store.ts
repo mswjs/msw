@@ -9,7 +9,7 @@ export class WebSocketMemoryClientStore implements WebSocketClientStore {
     this.store = new Map()
   }
 
-  public async add(client: WebSocketClientHandle): Promise<void> {
+  public async add(client: WebSocketClientHandle<unknown>): Promise<void> {
     this.store.set(client.id, { id: client.id, url: client.url.href })
   }
 

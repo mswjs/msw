@@ -12,7 +12,7 @@ export class WebSocketIndexedDBClientStore implements WebSocketClientStore {
     this.db = this.createDatabase()
   }
 
-  public async add(client: WebSocketClientHandle): Promise<void> {
+  public async add(client: WebSocketClientHandle<unknown>): Promise<void> {
     const promise = Promise.withResolvers<void>()
     const store = await this.getStore()
 

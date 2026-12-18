@@ -112,7 +112,9 @@ export class WebSocketClientManager<Message = WebSocketData> {
     this.channel.postMessage({ type: 'db:update' })
   }
 
-  private async addClient(client: WebSocketClientHandle): Promise<void> {
+  private async addClient(
+    client: WebSocketClientHandle<Message>,
+  ): Promise<void> {
     await this.store.add(client)
     // Sync the in-memory clients in this runtime with the
     // updated database. This pulls in all the stored clients.
@@ -126,7 +128,9 @@ export class WebSocketClientManager<Message = WebSocketData> {
    * connection object because `addConnection()` is called only
    * for the opened connections in the same runtime.
    */
-  public async addConnection(client: WebSocketClientHandle): Promise<void> {
+  public async addConnection(
+    client: WebSocketClientHandle<Message>,
+  ): Promise<void> {
     // Store this client in the map of clients created in this runtime.
     // This way, the manager can distinguish between this runtime clients
     // and extraneous runtime clients when synchronizing clients storage.

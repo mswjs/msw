@@ -1,7 +1,8 @@
-import type {
-  WebSocketData,
-  WebSocketClientHandle,
-  WebSocketClientEventMap,
+import {
+  WebSocketClientConnection,
+  type WebSocketData,
+  type WebSocketClientHandle,
+  type WebSocketClientEventMap,
 } from '@mswjs/interceptors/WebSocket'
 import type { WebSocketClientStore } from './websocket-client-store'
 import { WebSocketMemoryClientStore } from './websocket-memory-client-store'
@@ -88,13 +89,14 @@ export class WebSocketClientManager<Message = WebSocketData> {
   }
 
   private async removeClients(clientIds: Array<string>): Promise<void> {
+    await this.store.deleteMany(clientIds)
+
     for (const clientId of clientIds) {
       this.runtimeClients.delete(clientId)
     }
 
-    await this.store.deleteMany(clientIds)
-    await this.flushDatabaseToMemory()
     this.notifyOthersAboutDatabaseUpdate()
+    await this.flushDatabaseToMemory()
   }
 
   /**
@@ -140,14 +142,16 @@ export class WebSocketClientManager<Message = WebSocketData> {
 
     // Once closed, this connection cannot be operated on.
     // This must include the extraneous runtimes as well.
-    client.addEventListener(
-      'close',
-      async () => {
-        abortController.abort()
-        await this.removeClients([client.id])
-      },
-      { once: true },
-    )
+    const handleClose = async () => {
+      abortController.abort()
+      await this.removeClients([client.id])
+    }
+
+    if (client instanceof WebSocketClientConnection) {
+      client.socket.addEventListener('close', handleClose, { once: true })
+    } else {
+      client.addEventListener('close', handleClose, { once: true })
+    }
 
     // Add the new client to the storage.
     await this.addClient(client)

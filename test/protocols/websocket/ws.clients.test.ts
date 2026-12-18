@@ -74,3 +74,28 @@ test('does not add the client closed by a preceding handler to the list of clien
   await expect.poll(() => service.clients).toContain(openClient)
   expect(service.clients).not.toContain(closedClient)
 })
+
+test('removes the closed client from the list of clients if another handler stops the close event propagation', async ({
+  network,
+}) => {
+  const firstService = ws.link('wss://localhost/clients')
+  const secondService = ws.link('wss://localhost/*')
+  const connectionListener = vi.fn<WebSocketEventListener<'connection'>>()
+  network.use(
+    firstService.addEventListener('connection', ({ client }) => {
+      client.addEventListener('close', (event) => {
+        event.stopPropagation()
+      })
+    }),
+    secondService.addEventListener('connection', connectionListener),
+  )
+
+  const socket = new WebSocket('wss://localhost/clients')
+  await expect.poll(() => connectionListener).toHaveBeenCalledOnce()
+
+  const [{ client }] = connectionListener.mock.calls[0]
+  await expect.poll(() => secondService.clients).toContain(client)
+
+  socket.close()
+  await expect.poll(() => secondService.clients).not.toContain(client)
+})

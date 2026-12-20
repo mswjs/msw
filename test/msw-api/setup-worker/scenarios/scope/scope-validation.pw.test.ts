@@ -99,3 +99,41 @@ test('does not print the scope warning when the "quiet" option is enabled', asyn
   // the "quiet" option is set to true.
   expect(consoleSpy.get('warning')).toBeUndefined()
 })
+
+test('does not reload the page outside of the worker scope', async ({
+  loadExample,
+  page,
+  context,
+}) => {
+  const { compilation } = await loadExample(scopeNestedSource, {
+    beforeNavigation(compilation) {
+      compilation.use((router) => {
+        router.get('/public/mockServiceWorker.js', (_, res) => {
+          res.sendFile(SERVICE_WORKER_BUILD_PATH)
+        })
+        router.get('/public/', (_, res) => {
+          res.send('<!doctype html>')
+        })
+      })
+    },
+  })
+
+  const controlledPage = await context.newPage()
+  await controlledPage.goto(new URL('./public/', compilation.previewUrl).href)
+  await expect(
+    controlledPage.evaluate(() => navigator.serviceWorker.controller !== null),
+    'Keeps the worker registered by controlling another tab',
+  ).resolves.toBe(true)
+
+  const navigations: Array<string> = []
+  page.on('framenavigated', (frame) => {
+    if (frame === page.mainFrame()) {
+      navigations.push(frame.url())
+    }
+  })
+
+  await page.reload()
+  await page.waitForLoadState('networkidle')
+
+  expect(navigations).toEqual([compilation.previewUrl])
+})

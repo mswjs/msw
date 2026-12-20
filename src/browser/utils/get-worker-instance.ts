@@ -23,7 +23,11 @@ export const getWorkerInstance = async (
         getWorkerByRegistration(registration, absoluteWorkerUrl, findWorker),
       ),
     )
-  if (!navigator.serviceWorker.controller && mockRegistrations.length > 0) {
+  const isWithinWorkerScope = mockRegistrations.some((registration) => {
+    return location.href.startsWith(registration.scope)
+  })
+
+  if (!navigator.serviceWorker.controller && isWithinWorkerScope) {
     // Reload the page when it has associated workers, but no active controller.
     // The absence of a controller can mean either:
     // - page has no Service Worker associated with it

@@ -42,7 +42,12 @@ export const getWorkerInstance = async (
   if (existingRegistration) {
     // Schedule the worker update in the background.
     // Update ensures the existing worker is up-to-date.
-    existingRegistration.update()
+    existingRegistration.update().catch((error: Error) => {
+      devUtils.warn(
+        'Failed to update the Service Worker. Using the existing worker instead.\n\n%s',
+        error.message,
+      )
+    })
 
     // Return the worker reference immediately.
     return [

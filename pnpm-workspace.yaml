@@ -4,5 +4,3 @@ allowBuilds:
 minimumReleaseAgeExclude:
   - '@mswjs/*'
   - rettime@0.11.12
-overrides:
-  '@mswjs/interceptors': link:../interceptors

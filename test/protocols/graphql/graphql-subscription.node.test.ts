@@ -990,9 +990,11 @@ test('augments original server subscription payload', async () => {
   })
 
   const api = graphql.link(testServer.http.url().href)
+
   server.use(
     api.subscription('OnCommentAdded', async ({ subscription }) => {
       const onCommentAddedSubscription = subscription.passthrough()
+
       onCommentAddedSubscription.addEventListener('next', (event) => {
         // Prevent the default server-to-client forwarding.
         event.preventDefault()
@@ -1006,7 +1008,6 @@ test('augments original server subscription payload', async () => {
         }
 
         subscription.publish(payload)
-
         onCommentAddedSubscription.unsubscribe()
       })
     }),
@@ -1025,8 +1026,10 @@ test('augments original server subscription payload', async () => {
     `,
   })
 
-  // Must receive the payload from the original server.
-  await expect(subscription.next()).resolves.toEqual({
+  await expect(
+    subscription.next(),
+    'receives payload from the original server',
+  ).resolves.toEqual({
     value: {
       data: {
         commentAdded: {
@@ -1036,6 +1039,7 @@ test('augments original server subscription payload', async () => {
     },
     done: false,
   })
+  await expect(subscription.next()).resolves.toEqual({ done: true })
 })
 
 test('intercepts GraphQL subscriptions on a wildcard link', async () => {
